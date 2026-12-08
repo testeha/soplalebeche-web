@@ -17,10 +17,11 @@ const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.
 
 // Carrusel del hero: crónicas elegidas para la portada (aprobadas por Francisco, 2026-12-08).
 // place = nombre corto bajo la barra de progreso; zone = etiqueta «Del archivo · …».
-const heroPicks = [
+const heroPicks: { slug: string; place: string; zone: string; img?: string; alt?: string; pos?: string }[] = [
   { slug: 'letur-pueblo-agua', place: 'Letur', zone: 'Europa' },
-  { slug: 'malawi-karonga-dinosaurios-bicicletas', place: 'Karonga', zone: 'África' },
-  { slug: 'premio-periodismo-manos-unidas', place: 'Recife', zone: 'América' },
+  // img/alt: foto propia de la crónica cuando la portada original tiene poca resolución.
+  { slug: 'malawi-karonga-dinosaurios-bicicletas', place: 'Karonga', zone: 'África', img: '/images/uploads/2019/09/Karonga_2.webp', alt: 'Un hombre en bicicleta por una calle de Karonga, Malawi', pos: 'center 60%' },
+  { slug: 'premio-periodismo-manos-unidas', place: 'Recife', zone: 'América', img: '/images/hero/recife-atardecer.webp', alt: 'Atardecer sobre Recife, Brasil', pos: 'center 35%' },
   { slug: 'primavera-confinada-en-casa', place: 'Famara', zone: 'Europa' },
 ];
 const slides = heroPicks
@@ -49,7 +50,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     <section class="hero" aria-label="Crónicas destacadas" aria-roledescription="carrusel">
       {slides.map((s, i) => (
         <div class={`slide${i === 0 ? ' on' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
-          <img src={s.post!.data.featuredImage} alt={s.post!.data.title} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          <img src={s.img ?? s.post!.data.featuredImage} alt={s.alt ?? s.post!.data.title} style={s.pos ? `object-position:${s.pos}` : undefined} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
         </div>
       ))}
       <div class="cap">
@@ -83,7 +84,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     </section>
 
     <section id="cronicas">
-      <div class="sec-h"><h2 class="serif">Últimas crónicas</h2><a href="/historias">Todas las historias →</a></div>
+      <div class="sec-h"><h2 class="serif">Últimas crónicas</h2><a class="link-oro" href="/historias">Todas las historias →</a></div>
       <div class="ed">
         {recent[0] && (
           <a class="big" href={`/historias/${recent[0].data.slug}`}>
@@ -106,7 +107,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     </section>
 
     <section id="temas">
-      <div class="sec-h"><h2 class="serif">Explora por tema</h2><a href="#mapa">O por lugar, en el mapa →</a></div>
+      <div class="sec-h"><h2 class="serif">Explora por tema</h2><a class="link-oro" href="#mapa">O por lugar, en el mapa →</a></div>
       <div class="idx">
         {categories.map(([cat, count]) => (
           <a href={`/historias/categoria/${slugify(cat)}`} data-img={categoryImages[cat] || ''}>
@@ -154,7 +155,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     .home .intro small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
     .home .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-bottom:28px}
     .home .sec-h h2{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
-    .home .sec-h a{font-size:15px;font-weight:500;color:var(--blue);text-decoration:none}
+    .home .sec-h a{font-size:15px}
     .home .ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
     .home .ed a{text-decoration:none;display:block}
     .home .ed figure{margin:0;overflow:hidden;border-radius:4px}
