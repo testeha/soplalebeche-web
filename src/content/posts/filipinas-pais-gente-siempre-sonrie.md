@@ -27,15 +27,15 @@ Al llegar, lo primero es la sensación de humedad y bochorno. Después de tantas
 Manila es una urbe gigantesca donde conviven unos 15 millones de personas. Desde el lujo y la exclusividad de los rascacielos de Makati a cientos de barriadas o slums donde se amontonan miles de personas, la mayoría venidas de las zonas agrícolas del país, y que viven en condiciones de pobreza absoluta.
 > **Manila también es un calor constante y una humedad bochornosa, el ruido del tráfico, conductores de jeepneys que anuncian sus destinos a gritos, los vendedores ambulantes con todo tipo de comidas exóticas, niños mendigos viviendo en la calle y otros con camisa blanca y falda de cuadros que esperan una furgoneta con cristales tintados para volver a casa. Un grupo de turistas coreanas tapadas con guantes, pañuelos y grandes gafas para protegerse del sol. Esta megalópolis es una mezcla de contrastes que agobia y atrae a la vez.**
 
-[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-2.jpg)](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-2.jpg)
+[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](/images/uploads/2017/01/filipinas-collage-2.webp)](/images/uploads/2017/01/filipinas-collage-2.webp)
 
 Sin embargo, al salir de la gran ciudad aparecen paisajes increíbles donde la naturaleza se muestra exuberante, donde encuentro el mar, lagos inmensos y volcanes juntos en el mismo lugar. Miles de islas, extensos campos de arroz o montañas de cocoteros y bananos verdes sobre playas de arena blanca. Es entonces cuando soy consciente de que estoy a miles de kilómetros de lo que considero mi hogar y que me siento tan a gusto que se me olvida la distancia. Esa sensación de conocer a los locales y que enseguida te acepten como uno más, invitándote a comer y riéndonos juntos por el esfuerzo de chapurrear cuatro palabras en tagalo.
 
-[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-3.jpg)](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-3.jpg)
+[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](/images/uploads/2017/01/filipinas-collage-3.webp)](/images/uploads/2017/01/filipinas-collage-3.webp)
 
 Filipinas tiene mil caras y una de ellas tiene acento español. Por los 300 años de penosa colonización (me parece muy divertido el slogan “[*300 años en un convento y 50 en Hollywood*”](https://www.youtube.com/watch?v=ADNgEHFDYzo) en referencia a la colonización española y estadounidense) y por todos los españoles que me voy encontrando, voluntarios o trabajadores, que me acogen con los brazos abiertos y hacen que me sienta como en casa. Tuve la suerte de poder ir con alguien que se conocía la zona y atreverme a viajar en jeepney, *tuc-tuc* o comer un [balut](https://es.wikipedia.org/wiki/Balut).
 
-[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-1.jpg)](http://soplalebeche.com/wp-content/uploads/2017/01/filipinas-collage-1.jpg)
+[![Filipinas, viajar, travel, Soplalebeche, Asia, Manila](/images/uploads/2017/01/filipinas-collage-1.webp)](/images/uploads/2017/01/filipinas-collage-1.webp)
 
 Pero también experiencias como patear Divisoria, el mercado callejero más grande de Manila, donde puedes encontrar de todo, cualquier cosa imaginable, legal o ilegal. Rezar para no perderme entre las interminables callejuelas atiborradas de gente y tiendas. Regatear en los puestos de artesanía, comer arroz con pollo en un puesto callejero mientras veo los tuctuc pasar veloces delante o viajar en barco al amanecer para cruzar de una isla a otra.
 

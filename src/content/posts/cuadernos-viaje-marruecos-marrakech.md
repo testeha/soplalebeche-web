@@ -39,13 +39,13 @@ Cerca de la Plaza (como punto de referencia para moverse por la ciudad) están l
 
 Marrakech es una ciudad para vivirla con los sentidos, si te animas, cierra los ojos y escucha los sonidos de la Plaza Jemaa El Fna
 
-[audio mp3="http://soplalebeche.com/wp-content/uploads/2017/02/percusión-y-cítaras\_Plaza-Jeema-el-Fna.mp3"][/audio]
+<audio controls preload="none" src="/audio/2017/02/percusion-y-citaras_Plaza-Jeema-el-Fna.mp3"></audio>
 
 ¿Los oyes? Estás paseando por la Plaza. Notas el olor a comida, a especias, a cuero curtido, a orines en las callejuelas o a jazmines en los patios, el sabor dulzón del té marroquí con hierbabuena o menta, el ruido del claxon de las motos y las voces en diferentes idiomas que se mezclan con el sonido de la flauta de los encantadores de serpientes o el ritmo continuo de los crótalos bereberes.
 
 Los colores de los tejidos y alfombras bereberes o de los montones de especias en los puestos del zoco. El tacto de la decoración de yeso que hace infinitas figuras vegetales, o del agua fresca de alguna fuente. En los minaretes y en los muros más altos, es muy frecuente encontrar cigüeñas y puntualmente cada día, rompen la monotonía las cinco llamadas a la oración para los musulmanes.
 
-[audio mp3="http://soplalebeche.com/wp-content/uploads/2017/02/llamada-a-la-oracion.mp3"][/audio]
+<audio controls preload="none" src="/audio/2017/02/llamada-a-la-oracion.mp3"></audio>
  
 Descubrir Marrakech es sumergirte en un ambiente que parece medieval o anclado en el tiempo, un mundo lejano y exótico donde conviven diferentes culturas.
 

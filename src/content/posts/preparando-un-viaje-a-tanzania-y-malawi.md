@@ -36,6 +36,6 @@ Información de Tanzania hay mucha, sobre todo referida al Kilimanjaro, los nume
 
 <div class="gallery-grid">
 
-![](/images/uploads/2019/05/mapa-general-zona-sur.webp) ![](https://www.soplalebeche.com/wp-content/uploads/2019/05/mapa-esquema-pais.gif) ![](/images/uploads/2019/10/mapa_malawi.webp)
+![](/images/uploads/2019/05/mapa-general-zona-sur.webp) ![](/images/uploads/2019/05/mapa-esquema-pais.gif) ![](/images/uploads/2019/10/mapa_malawi.webp)
 
 </div>

@@ -43,13 +43,13 @@ excerpt: ¿Cómo preparar un viaje de varias semanas a un destino lejano y exót
 
 Estas y muchas más preguntas son las que estoy intentando responder estas semanas. A comienzos de septiembre parto para Brasil y entre los nervios del viaje, las ganas de conocer un país que me llama mucho la atención y el querer que no se me olvide nada importante no doy abasto. Ademas, reconozcámoslo, las noticias que llegan de Brasil suelen estar relacionadas con problemas relacionados con la seguridad, pero también hay esta imagen de [Colombia](/historias/colombia) y fue un país donde viajé sola y que me enganchó desde el primer momento. En este caso viene conmigo Fran, compañero de viaje y parte activa en esta web. Volamos a [Recife](/historias/recife-ciudad-contrastes), al nordeste del país. La idea es estar en [João Pessoa](/historias/joao-pessoa-ciudad-donde-nace-sol), en casa de una amiga unos días, para después viajar por nuestra cuenta conociendo la [zona nordestina.](/historias/puerto-de-gallinas-mejor-playa-brasil)
 
-[![mapa_brasil](http://soplalebeche.com/wp-content/uploads/2016/08/mapa-brasil.jpg)](http://soplalebeche.com/wp-content/uploads/2016/08/mapa-brasil.jpg)
+[![Mapa de Brasil con sus principales ciudades y ríos, de la Amazonia a la costa del nordeste](/images/uploads/2016/08/mapa-brasil.webp)](/images/uploads/2016/08/mapa-brasil.webp)
 
 Una cosa que me gusta es prepararme un viaje previamente leyendo y buscando información sobre el lugar. En esta ocasión hice una visita a varias librerías y he disfrutado mucho leyendo e investigando sobre Brasil, historia, música, comida, lugares interesantes…. Inmersión previa y creo que necesaria, porque había muchísimas cosas que desconocía por completo. También me he dado cuenta de que he estado en [muchos países en diferentes continentes](/mapamundi), y aunque he estado muy cerca, nunca había cruzado el Ecuador. Esta vez será la primera, y vamos además al **punto más oriental del continente americano**.
 
 Planificando rutas y destinos a seguir, ilusa de mí, no me di cuenta de lo inmenso que puede ser Brasil en comparación con España, y que las distancias entre ciudades que están “cerca”, pueden ser de 200km. Eso hace replantearse si realmente merece la pena tirarse el tiempo en la carretera para querer llegar de una ciudad a otra, o si es mejor acotar territorio. Ya descarté ir al Mato Grosso porque era inviable en cuanto a comunicaciones desde Recife, y estoy replanteándome si conseguiremos llegar hasta Salvador de Bahía.
 
-![Preparativos para el viaje a Brasil](http://soplalebeche.com/wp-content/uploads/2016/08/20160824_preparativos_brasil.jpg)
+![Preparativos para el viaje a Brasil](/images/uploads/2016/08/20160824_preparativos_brasil.webp)
 *Preparativos para el viaje a Brasil*
 
 La idea es disfrutar del país, de su gente, aprovechar para conocer varios proyectos y personas interesantes del Nordeste y empaparme de una cultura que me llama mucho la atención. Me gusta la idea de ir con los ojos bien abiertos contando lo que me voy encontrando. Mirar, escuchar y aprender de la gente que me cruzo, que seguro van a enriquecer mi perspectiva.
