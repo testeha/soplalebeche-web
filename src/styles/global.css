@@ -319,7 +319,38 @@ body {
   --calm:cubic-bezier(.4,0,.2,1);
   --paper:#fbfaf7; --ink:#10243d; --soft:#4b5d73; --line:#10243d1f;
   --blue:#185fa5; --deep:#0a2340; --sand:#f2b84b;
+  --gold:#946200; /* enlaces con flecha: dorado legible sobre papel (5:1) */
 }
+.link-oro{ color:var(--gold); font-weight:500; text-decoration:none; transition:color .8s var(--calm); }
+.link-oro:hover{ color:var(--ink); }
 body{ font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; overflow-x:clip; }
 .serif{ font-family:'Newsreader',Georgia,serif; }
 .wrap{ max-width:1240px; margin-inline:auto; padding-inline:max(5vw,16px); }
+
+/* Modo oscuro automático, con los colores del prototipo (decidido por Francisco, 2026-12-08) */
+:root{ color-scheme: light dark; }
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1720; --ink:#e9eef4; --soft:#a9b7c7; --line:#ffffff1f; --blue:#f2b84b; --gold:#f2b84b;
+    --color-crema-50:#0f1720;
+    --color-tinta:#e9eef4;
+    --color-mediterraneo-800:#e9eef4;
+    --color-mediterraneo-600:#f2b84b;
+    --color-slate-800:#e9eef4; --color-slate-700:#e9eef4;
+    --color-slate-600:#a9b7c7; --color-slate-500:#a9b7c7; --color-slate-400:#a9b7c7;
+    --color-arena-400:#f2b84b;
+  }
+  /* superficies que en claro eran azul de marca o blancas */
+  html .bg-mediterraneo-800, html #mobile-menu{ background-color:#1d4f86; }
+  html .bg-mediterraneo-600{ background-color:#1d4f86; }
+  html .hover\:bg-mediterraneo-600:hover{ background-color:#2a5f99; }
+  html .cookie-banner{ background:#1d4f86; }
+  html .bg-mediterraneo-50, html .bg-arena-50{ background-color:#ffffff0d; }
+  html main a.bg-white, html main select.bg-white{ background-color:#16202b; }
+  html [class*="border-mediterraneo-800/"]{ border-color:var(--line); }
+  /* logo sobre fondo oscuro */
+  .logo-light text{ fill:#e9eef4; }
+  .logo-light tspan{ fill:#85B7EB; }
+  .logo-light path:nth-of-type(1){ stroke:#85B7EB; }
+  .logo-light path:nth-of-type(2){ stroke:#B5D4F4; }
+}

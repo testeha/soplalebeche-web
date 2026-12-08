@@ -55,7 +55,7 @@ const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciudad}` : p.nombre);
 ---
 
-<section class:list={["mm relative left-1/2 -translate-x-1/2 w-screen", { "mm-portada": portada }]} aria-labelledby="mm-titulo">
+<section class:list={["mm relative left-1/2 -translate-x-1/2 w-screen", { "mm-portada": portada }]} id="mapa" aria-labelledby="mm-titulo">
   <div class="wrap">
     <div class="mm-head">
       <div>
