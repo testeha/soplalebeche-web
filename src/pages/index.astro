@@ -14,6 +14,19 @@ const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const latest = posts[0];
+
+// Carrusel del hero: crónicas elegidas para la portada (aprobadas por Francisco, 2026-12-08).
+// place = nombre corto bajo la barra de progreso; zone = etiqueta «Del archivo · …».
+const heroPicks = [
+  { slug: 'letur-pueblo-agua', place: 'Letur', zone: 'Europa' },
+  { slug: 'malawi-karonga-dinosaurios-bicicletas', place: 'Karonga', zone: 'África' },
+  { slug: 'premio-periodismo-manos-unidas', place: 'Recife', zone: 'América' },
+  { slug: 'primavera-confinada-en-casa', place: 'Famara', zone: 'Europa' },
+];
+const slides = heroPicks
+  .map((pick) => ({ ...pick, post: posts.find((p) => p.data.slug === pick.slug) }))
+  .filter((s) => s.post && s.post.data.featuredImage);
+const fecha = (d: Date) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const recent = posts.slice(1, 4);
 
 const categoryCounts: Record<string, number> = {};
@@ -48,37 +61,52 @@ const catColors: Record<string, string> = {
 ---
 
 <Layout title="Inicio" transparentHeader={true}>
-  <div class="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden" style="height: 100vh;">
-    {latest.data.featuredImage ? (
-      <img src={latest.data.featuredImage} alt={latest.data.title} class="parallax-img" />
-    ) : (
-      <div class="absolute inset-0 bg-gradient-to-br from-mediterraneo-900 via-mediterraneo-600 to-mediterraneo-200"></div>
-    )}
+  <div id="hero" class="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden bg-mediterraneo-900" style="height: 100vh;" aria-roledescription="carrusel" aria-label="Crónicas del archivo">
+    {slides.map((s, i) => (
+      <div class={`hero-slide${i === 0 ? ' is-on' : ''}`} data-i={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <img
+          src={s.post!.data.featuredImage}
+          alt={s.post!.data.title}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
     <div class="absolute inset-0 bg-gradient-to-t from-mediterraneo-900/90 via-mediterraneo-900/20 to-mediterraneo-900/45"></div>
     <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent"></div>
 
     <div class="absolute inset-0 flex items-end">
-      <div class="max-w-6xl mx-auto px-6 w-full pb-24">
-        <div class="max-w-xl">
-          <p class="text-xs font-bold uppercase tracking-wider text-arena-100 mb-3">
-            Última crónica · {latest.data.categories[0]}
-          </p>
-          <h2 class="font-voice text-4xl text-white mb-3 leading-tight">
-            {latest.data.title}
-          </h2>
-          {latest.data.excerpt && (
-            <p class="text-white text-sm mb-5 leading-relaxed">{latest.data.excerpt}</p>
-          )}
-          <p class="text-white text-sm mb-6">
-            {latest.data.author} · {new Date(latest.data.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-          </p>
-          <a
-            href={`/historias/${latest.data.slug}`}
-            class="inline-block bg-white text-mediterraneo-800 text-sm font-semibold px-6 py-3 rounded-full hover:bg-arena-50"
-          >
-            Leer crónica →
-          </a>
+      <div class="max-w-6xl mx-auto px-6 w-full pb-24 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div class="relative max-w-xl min-h-[300px]">
+          {slides.map((s, i) => (
+            <div class={`hero-cap${i === 0 ? ' is-on' : ''}`} data-i={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">
+                Del archivo · {s.zone}
+              </p>
+              <h2 class="font-voice text-4xl text-white mb-3 leading-tight">{s.post!.data.title}</h2>
+              {s.post!.data.excerpt && (
+                <p class="text-white text-sm mb-5 leading-relaxed">{s.post!.data.excerpt}</p>
+              )}
+              <p class="text-white text-sm mb-6">{s.post!.data.author} · {fecha(s.post!.data.pubDate)}</p>
+              <a
+                href={`/historias/${s.post!.data.slug}`}
+                tabindex={i === 0 ? undefined : -1}
+                class="inline-block bg-white text-mediterraneo-800 text-sm font-semibold px-6 py-3 rounded-full hover:bg-arena-50 transition-colors duration-[800ms]"
+              >
+                Leer crónica →
+              </a>
+            </div>
+          ))}
         </div>
+        {slides.length > 1 && (
+          <div class="hero-dots flex gap-3.5" role="tablist" aria-label="Elegir crónica">
+            {slides.map((s, i) => (
+              <button type="button" role="tab" data-i={i} aria-selected={i === 0 ? 'true' : 'false'} class={i === 0 ? 'is-on' : ''}>
+                {s.place}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
 
@@ -95,9 +123,8 @@ const catColors: Record<string, string> = {
 
   <section id="inicio-contenido" class="pt-10 mb-14 max-w-2xl mx-auto text-center">
     <h1 class="font-voice text-4xl text-mediterraneo-800 mb-3">Sopla<em class="italic text-mediterraneo-600">lebeche</em></h1>
-    <p class="text-sm text-slate-400 mb-3">2015-2021</p>
     <p class="text-slate-600 text-lg leading-relaxed">
-      Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social. Buenas historias con nombre de viento del Sur.
+      Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: crónicas de 2015 a 2021.
     </p>
   </section>
 
@@ -196,4 +223,59 @@ const catColors: Record<string, string> = {
       </div>
     </div>
   </section>
+
+  <style is:global>
+    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
+    .hero-slide.is-on{opacity:1}
+    .hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+    .hero-slide.is-on img{animation:hero-kb 9s ease-out forwards}
+    @keyframes hero-kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+    .hero-cap{position:absolute;inset:auto 0 0 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.4,0,.2,1),visibility 0s 1s}
+    .hero-cap.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.3s,.3s,0s}
+    .hero-dots button{all:unset;cursor:pointer;position:relative;flex:1 1 0;min-width:0;padding-top:12px;font-size:13px;color:rgba(255,255,255,.7);transition:color .8s}
+    .hero-dots button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.25)}
+    .hero-dots button::after{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--color-arena-100)}
+    .hero-dots button.is-on{color:#fff}
+    .hero-dots button.is-on::after{animation:hero-bar 7s linear forwards}
+    .hero-dots button:focus-visible{outline:2px solid var(--color-arena-100);outline-offset:4px}
+    @keyframes hero-bar{to{width:100%}}
+    @media (min-width:768px){.hero-dots button{flex:0 0 110px}}
+    @media (prefers-reduced-motion: reduce){
+      .hero-slide,.hero-cap{transition:none}
+      .hero-slide.is-on img{animation:none}
+      .hero-dots button.is-on::after{animation:none;width:100%}
+    }
+  </style>
+
+  <script>
+    const slidesEl = document.querySelectorAll<HTMLElement>('.hero-slide');
+    const capsEl = document.querySelectorAll<HTMLElement>('.hero-cap');
+    const dotsEl = document.querySelectorAll<HTMLButtonElement>('.hero-dots button');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0;
+    let timer: number | undefined;
+    function show(i: number) {
+      cur = i;
+      slidesEl.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.setAttribute('aria-hidden', String(k !== i)); });
+      capsEl.forEach((el, k) => {
+        el.classList.toggle('is-on', k === i);
+        el.setAttribute('aria-hidden', String(k !== i));
+        const a = el.querySelector('a');
+        if (a) { if (k === i) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }
+      });
+      dotsEl.forEach((el, k) => {
+        el.classList.remove('is-on');
+        void el.offsetWidth; // reinicia la barra de progreso
+        el.classList.toggle('is-on', k === i);
+        el.setAttribute('aria-selected', String(k === i));
+      });
+      window.clearTimeout(timer);
+      if (!still && slidesEl.length > 1) timer = window.setTimeout(() => show((cur + 1) % slidesEl.length), 7000);
+    }
+    dotsEl.forEach((el) => el.addEventListener('click', () => show(Number(el.dataset.i))));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearTimeout(timer); else show(cur);
+    });
+    if (slidesEl.length) show(0);
+  </script>
 </Layout>
