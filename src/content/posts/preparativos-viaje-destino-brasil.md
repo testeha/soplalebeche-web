@@ -49,7 +49,7 @@ Una cosa que me gusta es prepararme un viaje previamente leyendo y buscando info
 
 Planificando rutas y destinos a seguir, ilusa de mí, no me di cuenta de lo inmenso que puede ser Brasil en comparación con España, y que las distancias entre ciudades que están “cerca”, pueden ser de 200km. Eso hace replantearse si realmente merece la pena tirarse el tiempo en la carretera para querer llegar de una ciudad a otra, o si es mejor acotar territorio. Ya descarté ir al Mato Grosso porque era inviable en cuanto a comunicaciones desde Recife, y estoy replanteándome si conseguiremos llegar hasta Salvador de Bahía.
 
-![Preparativos para el viaje a Brasil](http://soplalebeche.com/wp-content/uploads/2016/08/20160824_preparativos_brasil.jpg)
+![Preparativos para el viaje a Brasil](/images/uploads/2016/08/20160824_preparativos_brasil.webp)
 *Preparativos para el viaje a Brasil*
 
 La idea es disfrutar del país, de su gente, aprovechar para conocer varios proyectos y personas interesantes del Nordeste y empaparme de una cultura que me llama mucho la atención. Me gusta la idea de ir con los ojos bien abiertos contando lo que me voy encontrando. Mirar, escuchar y aprender de la gente que me cruzo, que seguro van a enriquecer mi perspectiva.

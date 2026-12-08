@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/wp-content/uploads/:y(\\d{4})/:m(\\d{2})/:name([^/]+?){-:size(\\d+x\\d+)}?.:ext(jpg|jpeg|png|JPG|JPEG|PNG)",
+      "destination": "/images/uploads/:y/:m/:name.webp",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:y(\\d{4})/:m(\\d{2})/:name([^/]+).gif",
+      "destination": "/images/uploads/:y/:m/:name.gif",
+      "permanent": true
+    },
+    {
       "source": "/a-veces-sueno",
       "destination": "/historias/a-veces-sueno",
       "permanent": true
