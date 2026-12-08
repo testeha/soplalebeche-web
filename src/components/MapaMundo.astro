@@ -7,6 +7,9 @@ import mapa from '../data/mapa-puntos.json';
 import { paises } from '../data/paises';
 import { getCollection } from 'astro:content';
 
+interface Props { portada?: boolean }
+const { portada = false } = Astro.props;
+
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 
 // Misma regla de siempre: la crónica más reciente etiquetada con el país,
@@ -46,15 +49,22 @@ const rutas = pines.map((p, i) => {
   const lift = Math.min(110, dist * 0.35) + 6;
   return { d: `M${madrid[0]},${madrid[1]} Q${mx},${my - lift} ${x},${y}`, l: Math.round(dist * 1.4 + 20), i };
 });
+const palabras = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+const enLetra = (n: number) => palabras[n] ?? String(n);
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciudad}` : p.nombre);
 ---
 
-<section class="mm relative left-1/2 -translate-x-1/2 w-screen" aria-labelledby="mm-titulo">
-  <div class="max-w-6xl mx-auto px-6">
+<section class:list={["mm relative left-1/2 -translate-x-1/2 w-screen", { "mm-portada": portada }]} id="mapa" aria-labelledby="mm-titulo">
+  <div class="wrap">
     <div class="mm-head">
       <div>
-        <h1 id="mm-titulo" class="font-voice">Mapamundi</h1>
-        <p class="mm-lede">Toca un punto o un nombre para abrir la crónica.</p>
+        {portada ? (
+          <h2 id="mm-titulo" class="font-voice mm-h">{mayus(enLetra(pines.length).replace('una', 'un'))} países, <em>{enLetra(numCronicas)} crónicas</em> desde Madrid.</h2>
+        ) : (
+          <h1 id="mm-titulo" class="font-voice">Mapamundi</h1>
+        )}
+        <p class="mm-lede">{portada && 'En algunos he vivido meses; otros fueron unas semanas. '}Toca un punto o un nombre para abrir la crónica.</p>
       </div>
       <dl class="mm-stats">
         <div><dt>países</dt><dd>{pines.length}</dd></div>
@@ -102,34 +112,50 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
         </li>
       ))}
     </ul>
+
+    {portada && (
+      <div class="mm-three">
+        <div><h3 class="font-voice">Antes</h3><p>Se viaja desde casa: destinos, rutas posibles, lugares que se quisieran conocer.</p></div>
+        <div><h3 class="font-voice">Durante</h3><p>Sobre el terreno, donde casi nada se parece a lo planeado.</p></div>
+        <div><h3 class="font-voice">Después</h3><p>Al volver, cuando toca poner palabras al sol, la sal y los amigos del camino.</p></div>
+      </div>
+    )}
   </div>
 </section>
 
 <style>
-  .mm { background: var(--color-mediterraneo-900); color: #eaf1f8; padding: clamp(112px, 12vw, 150px) 0 clamp(56px, 8vw, 104px); }
+  .mm { background: var(--deep); color: #eaf1f8; padding: clamp(112px, 12vw, 150px) 0 clamp(56px, 8vw, 104px); }
+  .mm-portada { padding-top: clamp(56px, 8vw, 112px); }
+  .mm-portada .mm-head { margin-bottom: 24px; }
+  .mm-h { font-size: clamp(36px, 5vw, 68px); font-weight: 300; line-height: 1.02; margin: 0 0 14px; max-width: 16ch; text-wrap: balance; color: #fff; }
+  .mm-h em { color: var(--sand); }
+  .mm-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid #ffffff22; padding-top: 28px; }
+  .mm-three h3 { font-style: italic; font-size: 26px; line-height: 1.1; margin: 0 0 8px; color: var(--sand); }
+  .mm-three p { margin: 0; color: #b9c8d8; font-size: 15px; }
+  @media (max-width: 767px) { .mm-three { grid-template-columns: minmax(0, 1fr); } }
   .mm-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 24px; }
   .mm h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.02; margin: 0 0 12px; color: #fff; }
-  .mm-lede { color: #b9c8d8; margin: 0; }
+  .mm-lede { color: #b9c8d8; margin: 0; max-width: 46ch; }
   .mm-stats { display: flex; gap: clamp(24px, 5vw, 56px); margin: 0; }
   .mm-stats div { display: flex; flex-direction: column-reverse; }
-  .mm-stats dd { margin: 0; font: 300 clamp(36px, 4.5vw, 56px)/1 'Newsreader', serif; color: #fff; }
+  .mm-stats dd { margin: 0; font: 300 clamp(40px, 5vw, 64px)/1 'Newsreader', serif; color: #fff; }
   .mm-stats dt { font-size: 14px; color: #b9c8d8; }
-  .mm-scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+  .mm-scroll { overflow-x: auto; margin: 0 calc(-1 * max(5vw, 16px)); padding: 0 max(5vw, 16px); }
   .mm-fig { position: relative; min-width: 640px; }
   .mm-fig svg { width: 100%; height: auto; display: block; }
   .mm-dots { fill: none; stroke: #4a6f99; stroke-width: 3.8; stroke-linecap: round; }
-  .mm-dots-on { stroke: var(--color-arena-100); stroke-width: 4.8; }
-  .mm-arc { fill: none; stroke: var(--color-arena-100); stroke-width: 1.1; opacity: .75; stroke-dasharray: var(--l); stroke-dashoffset: var(--l); }
+  .mm-dots-on { stroke: var(--sand); stroke-width: 4.8; }
+  .mm-arc { fill: none; stroke: var(--sand); stroke-width: 1.1; opacity: .75; stroke-dasharray: var(--l); stroke-dashoffset: var(--l); }
   .mm-go .mm-arc { animation: mm-draw 1.6s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i) * .12s); }
   @keyframes mm-draw { to { stroke-dashoffset: 0; } }
-  .mm-home circle { fill: var(--color-arena-100); }
+  .mm-home circle { fill: var(--sand); }
   .mm-home text { fill: #fff; font: 12px 'Inter', sans-serif; }
   .mm-pin { cursor: pointer; outline: none; }
-  .mm-core { fill: #fff; stroke: var(--color-mediterraneo-900); stroke-width: 1.5; transition: r 1s cubic-bezier(.4, 0, .2, 1); }
-  .mm-halo { fill: none; stroke: var(--color-arena-100); stroke-width: 1.2; opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1), r 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-core { fill: #fff; stroke: var(--deep); stroke-width: 1.5; transition: r 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-halo { fill: none; stroke: var(--sand); stroke-width: 1.2; opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1), r 1s cubic-bezier(.4, 0, .2, 1); }
   .mm-pin.is-hot .mm-core { r: 6; }
   .mm-pin.is-hot .mm-halo { opacity: .9; r: 12; }
-  .mm-card { position: absolute; width: 250px; background: #fff; color: var(--color-mediterraneo-900); border-radius: 4px; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity 1s cubic-bezier(.4, 0, .2, 1), transform 1s cubic-bezier(.4, 0, .2, 1); pointer-events: none; z-index: 4; }
+  .mm-card { position: absolute; width: 250px; background: #fff; color: var(--deep); border-radius: 2px; border: 1px solid #ffffff40; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity 1s cubic-bezier(.4, 0, .2, 1), transform 1s cubic-bezier(.4, 0, .2, 1); pointer-events: none; z-index: 4; }
   .mm-card.is-on { opacity: 1; transform: none; }
   .mm-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   .mm-card div { padding: 12px 14px 14px; }
@@ -141,7 +167,7 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
   .mm-list small { display: block; font-size: 12px; color: #93a9c0; }
   .mm-list span { font: 400 17px/1.25 'Newsreader', serif; transition: color 1s cubic-bezier(.4, 0, .2, 1); }
   .mm-list a:hover, .mm-list a:focus-visible, .mm-list a.is-hot { background: #ffffff0d; outline: none; }
-  .mm-list a.is-hot span, .mm-list a:focus-visible span { color: var(--color-arena-100); }
+  .mm-list a.is-hot span, .mm-list a:focus-visible span { color: var(--sand); }
   @media (max-width: 900px) { .mm-list { columns: 2; } }
   @media (max-width: 600px) { .mm-list { columns: 1; } }
   @media (prefers-reduced-motion: reduce) {

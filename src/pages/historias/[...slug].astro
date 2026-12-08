@@ -82,118 +82,121 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
     tags: post.data.tags,
   }}
 >
-  <article class="max-w-2xl mx-auto">
+  <article class="cronica">
     {tieneFoto ? (
-      <div class="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden" style="height: 82vh;">
-        <img src={post.data.featuredImage} alt={post.data.title} class="parallax-img" />
-        <div class="absolute inset-0 bg-gradient-to-t from-mediterraneo-900/90 via-mediterraneo-900/20 to-mediterraneo-900/45"></div>
-        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent"></div>
-
-        <div class="absolute inset-0 flex items-end">
-          <div class="max-w-6xl mx-auto px-6 w-full pb-20 md:pb-24">
-            <div class="max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">
-                <span>Del archivo · </span>
-                {post.data.categories.map((cat: string, i: number) => (
-                  <>
-                    {i > 0 && <span> · </span>}
-                    <a href={`/historias/categoria/${slugify(cat)}`} class="hover:underline">{cat}</a>
-                  </>
-                ))}
-              </p>
-              <h1 class="font-voice text-3xl md:text-4xl text-white mb-3 leading-tight">{post.data.title}</h1>
-            </div>
-          </div>
+      <header class="phero">
+        <img src={post.data.featuredImage} alt={post.data.title} />
+        <div class="wrap">
+          <p class="eyb">
+            <span>Del archivo · </span>
+            {post.data.categories.map((cat: string, i: number) => (
+              <>
+                {i > 0 && <span> · </span>}
+                <a href={`/historias/categoria/${slugify(cat)}`}>{cat}</a>
+              </>
+            ))}
+          </p>
+          <h1 class="serif">{post.data.title}</h1>
         </div>
-
-        <a
-          href="#cronica-contenido"
-          class="absolute bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-          aria-label="Ir al contenido"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M19 12l-7 7-7-7" />
-          </svg>
-        </a>
-      </div>
+      </header>
     ) : (
-      <div class="mb-10">
-        <p class="text-xs font-bold uppercase tracking-wider text-mediterraneo-600 mb-3">
+      <header class="read phead">
+        <p class="eyb">
           <span>Del archivo · </span>
           {post.data.categories.map((cat: string, i: number) => (
             <>
               {i > 0 && <span> · </span>}
-              <a href={`/historias/categoria/${slugify(cat)}`} class="hover:text-mediterraneo-800 hover:underline">{cat}</a>
+              <a href={`/historias/categoria/${slugify(cat)}`}>{cat}</a>
             </>
           ))}
         </p>
-        <h1 class="font-voice text-3xl md:text-4xl text-mediterraneo-800 mb-3 leading-tight">{post.data.title}</h1>
-      </div>
+        <h1 class="serif">{post.data.title}</h1>
+      </header>
     )}
 
-    <div id="cronica-contenido" class="pt-10">
-      <p class="flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-slate-600 pb-5 mb-8 border-b border-mediterraneo-800/10">
+    <div id="cronica-contenido" class="read">
+      <p class="pmeta">
         <span>
-          {lugar && <><strong class="font-semibold text-mediterraneo-800">{lugar}</strong> · </>}
+          {lugar && <><b>{lugar}</b> · </>}
           {post.data.author} · <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fechaFormateada}</time>
         </span>
-        <span class="text-slate-500">Del archivo Soplalebeche, 2015–2021</span>
+        <span>Del archivo Soplalebeche, 2015–2021</span>
       </p>
 
-      <div class="article-body font-voice text-lg leading-relaxed text-slate-800 prose-blockquote:border-l-2 prose-blockquote:border-mediterraneo-400 prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-mediterraneo-800 space-y-6">
+      <div class="article-body ptext space-y-6">
         <Content />
       </div>
 
       {post.data.tags && post.data.tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mt-10 pt-8 border-t border-mediterraneo-800/10">
-          {post.data.tags.map((tag: string) => (
-            <a
-              href={`/historias/etiqueta/${slugify(tag)}`}
-              class="text-xs bg-arena-50 text-arena-400 px-3 py-1.5 rounded-full hover:bg-arena-100"
-            >
-              #{tag}
-            </a>
+        <p class="tags">
+          {post.data.tags.map((tag: string, i: number) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={`/historias/etiqueta/${slugify(tag)}`}>#{tag}</a>
+            </>
           ))}
-        </div>
+        </p>
       )}
 
       <MapaPost tags={post.data.tags} slug={post.data.slug} />
 
       {post.data.comments && post.data.comments.length > 0 && (
-        <div class="mt-10 border-t border-mediterraneo-800/10 pt-8">
-          <h2 class="font-voice text-2xl text-mediterraneo-800 mb-6">Comentarios</h2>
+        <div class="coms">
+          <h2 class="serif">Comentarios</h2>
           {post.data.comments.map((comment) => (
-            <div class="bg-arena-50 rounded-2xl p-5 mb-4">
-              <p class="font-semibold text-sm text-[#412402]">{comment.author}</p>
-              <p class="text-xs text-arena-400 mb-2">
-                {new Date(comment.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-              <p class="text-sm text-[#412402]" set:html={comment.content} />
+            <div class="com">
+              <p><b>{comment.author}</b> · {new Date(comment.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              <div set:html={comment.content} />
             </div>
           ))}
         </div>
       )}
 
       {relatedPosts.length > 0 && (
-        <div class="mt-14 pt-10 border-t border-mediterraneo-800/10">
-          <h2 class="font-voice text-2xl text-mediterraneo-800 mb-6">Artículos relacionados</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {relatedPosts.map((rp) => (
-              <a href={`/historias/${rp.data.slug}`} class="bg-white border border-mediterraneo-800/10 rounded-2xl overflow-hidden">
-                {rp.data.featuredImage ? (
-                  <img src={rp.data.featuredImage} alt={rp.data.title} class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                ) : (
-                  <div class={`aspect-[4/3] bg-gradient-to-br ${catColors[rp.data.categories[0]] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-                )}
-                <div class="p-4">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wide text-mediterraneo-600 mb-1.5">{rp.data.categories[0]}</p>
-                  <h3 class="font-voice text-base leading-snug">{rp.data.title}</h3>
-                </div>
-              </a>
-            ))}
-          </div>
+        <div class="rel">
+          <h2 class="serif">Artículos relacionados</h2>
+          {relatedPosts.map((rp) => (
+            <a href={`/historias/${rp.data.slug}`}>
+              <p class="kick">{rp.data.categories[0]}</p>
+              <h3 class="serif">{rp.data.title}</h3>
+            </a>
+          ))}
         </div>
       )}
     </div>
   </article>
+
+  <style is:global>
+    .cronica .phero{position:relative;height:72svh;min-height:460px;max-height:760px;color:#fff;overflow:hidden;background:var(--deep);width:100vw;left:50%;transform:translateX(-50%)}
+    .cronica .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .cronica .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a234080 0%,#0a234026 35%,#0a2340d9 100%)}
+    .cronica .phero .wrap{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,64px)}
+    .cronica .eyb{font:600 12px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0 0 14px}
+    .cronica .phero .eyb{color:#fff}
+    .cronica .eyb a{color:inherit;text-decoration:none}
+    .cronica .eyb a:hover{text-decoration:underline}
+    .cronica h1{font-weight:400;font-size:clamp(32px,4.4vw,58px);line-height:1.05;margin:0;max-width:20ch;text-wrap:balance}
+    .cronica .phead{padding-top:24px}
+    .cronica .phead .eyb{color:var(--blue)}
+    .cronica .phead h1{color:var(--ink);margin-bottom:8px}
+    .cronica .read{max-width:calc(720px - 2 * max(5vw, 16px));margin:0 auto}
+    .cronica .pmeta{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:18px 0;margin:0 0 32px;font-size:14px;color:var(--soft)}
+    .cronica .pmeta b{font-weight:500;color:var(--ink)}
+    .cronica .ptext{color:var(--ink)}
+    .cronica .ptext > p,.cronica .ptext li{font-family:'Newsreader',Georgia,serif;font-size:clamp(18px,1.5vw,20px);line-height:1.7}
+    .cronica .ptext > p:first-of-type::first-letter{font-family:'Newsreader',serif;font-weight:400;font-size:4.6em;line-height:.8;margin:.06em .1em 0 0;color:var(--blue)}
+    .cronica .tags{font-size:14px;color:var(--soft);margin:28px 0}
+    .cronica .tags a{color:inherit;text-decoration:none}
+    .cronica .tags a:hover{color:var(--blue)}
+    .cronica .coms{margin:40px 0 0}
+    .cronica .coms h2,.cronica .rel h2{font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px}
+    .cronica .com{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px;color:var(--ink)}
+    .cronica .com p:first-child{font-size:13px;color:var(--soft);margin:0 0 6px}
+    .cronica .com b{color:var(--ink);font-weight:500}
+    .cronica .rel{margin:40px 0 24px}
+    .cronica .rel a{display:block;text-decoration:none;border-bottom:1px solid var(--line);padding:14px 0;min-height:44px;color:var(--ink)}
+    .cronica .rel .kick{font-size:13px;color:var(--soft);margin:0 0 4px}
+    .cronica .rel h3{font-weight:400;font-size:22px;line-height:1.2;margin:0;transition:color 1s var(--calm)}
+    .cronica .rel a:hover h3{color:var(--blue)}
+  </style>
 </Layout>

@@ -92,35 +92,35 @@ const navLinks = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body id="top" class="bg-crema-50 text-slate-800">
+  <body id="top" class="bg-crema-50 text-tinta">
     <header
       id="site-header"
       data-transparent={transparentHeader ? 'true' : 'false'}
-      class={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+      class={`fixed top-0 inset-x-0 z-50 transition-colors duration-1000 ${
         transparentHeader ? '' : 'bg-crema-50/95 backdrop-blur-sm border-b border-mediterraneo-800/10'
       }`}
     >
-      <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between md:grid md:gap-4" style="grid-template-columns: 1fr auto 1fr;">
+      <div id="hdr-wrap" class="wrap flex items-center justify-between gap-5" style="padding-top:22px;padding-bottom:22px;transition:padding 1s var(--calm);">
         {transparentHeader ? (
           <>
-            <a href="/" class="justify-self-start"><Logo variant="white" /></a>
-            <nav class="hidden md:flex justify-self-center items-center gap-1 text-sm font-medium text-white border border-white/30 rounded-full px-2 py-2 backdrop-blur-sm">
+            <a href="/" class="shrink-0"><Logo variant="white" /></a>
+            <nav class="hidden md:flex items-center gap-1 text-[15px] text-white border border-white/35 rounded-full p-1">
               {navLinks.map((link) => (
                 <a
                   href={link.href}
-                  class={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-                    isActive(link.href) ? 'bg-white text-mediterraneo-800' : 'hover:text-arena-100'
+                  class={`px-4 py-2 rounded-full whitespace-nowrap transition-colors duration-1000 ${
+                    isActive(link.href) ? 'bg-white text-noche' : 'opacity-90 hover:opacity-100 hover:bg-white/10'
                   }`}
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
-            <div class="justify-self-end flex items-center gap-3">
+            <div class="md:hidden flex items-center gap-3">
               <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-white" aria-label="Abrir menú">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
               </button>
@@ -128,7 +128,7 @@ const navLinks = [
           </>
         ) : (
           <>
-            <a href="/" class="justify-self-start"><Logo /></a>
+            <a href="/" class="shrink-0"><Logo /></a>
             <nav class="hidden md:flex justify-self-center items-center gap-1 text-sm font-medium text-slate-700 border border-mediterraneo-800/15 rounded-full px-2 py-2">
               {navLinks.map((link) => (
                 <a
@@ -143,7 +143,7 @@ const navLinks = [
                 </a>
               ))}
             </nav>
-            <div class="justify-self-end flex items-center gap-3">
+            <div class="md:hidden flex items-center gap-3">
               <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-mediterraneo-800" aria-label="Abrir menú">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
               </button>
@@ -166,14 +166,14 @@ const navLinks = [
       </nav>
     </div>
 
-    <div id="page-content" class="max-w-6xl mx-auto px-6" style={transparentHeader ? '' : 'padding-top: 120px;'}>
+    <div id="page-content" class="wrap" style={transparentHeader ? '' : 'padding-top: 120px;'}>
       <main>
         <slot />
       </main>
     </div>
 
-    <footer class="bg-mediterraneo-800 mt-16">
-      <div class="max-w-6xl mx-auto px-6 py-12 md:py-14">
+    <footer class="bg-noche mt-16">
+      <div class="wrap py-12 md:py-14">
         <div class="flex justify-between items-start gap-8 flex-wrap mb-6">
           <div>
             <Logo variant="dark" height={30} />
@@ -250,7 +250,7 @@ const navLinks = [
         </div>
         <div class="border-t border-white/15 pt-4 flex flex-col md:flex-row md:flex-wrap justify-between items-start md:items-center gap-3 text-xs text-mediterraneo-200">
           <div class="flex flex-col gap-1">
-            <p class="text-sm text-white">Un proyecto de la familia <a href="https://testeha.com" target="_blank" rel="noopener noreferrer" class="text-arena-100 hover:text-white underline underline-offset-4 decoration-white/30">Testeha</a>. Te escuchamos, te hablamos.</p>
+            <p class="serif italic text-[19px] leading-snug text-white">Un proyecto de la familia <a href="https://testeha.com" target="_blank" rel="noopener noreferrer" class="text-[#f2b84b] underline underline-offset-[3px]">Testeha</a>. Te escuchamos, te hablamos.</p>
             <span>© 2026 Soplalebeche</span>
           </div>
           <div class="flex flex-col md:flex-row gap-2 md:gap-4">
@@ -258,7 +258,7 @@ const navLinks = [
             <a href="/politica-privacidad" class="hover:text-white">Política de Privacidad</a>
             <a href="/politica-cookies" class="hover:text-white">Política de Cookies</a>
           </div>
-          <a href="#top" id="volver-arriba" class="text-sm text-arena-100 hover:text-white transition-colors duration-[800ms]">Volver arriba ↑</a>
+          <a href="#top" id="volver-arriba" class="text-sm text-[#f2b84b] hover:text-white transition-colors duration-[800ms]">Volver arriba ↑</a>
         </div>
       </div>
     </footer>
@@ -376,11 +376,10 @@ const navLinks = [
       const siteHeader = document.getElementById('site-header');
       function updateHeaderBg() {
         if (!siteHeader || siteHeader.dataset.transparent !== 'true') return;
-        if (window.scrollY > window.innerHeight * 0.55) {
-          siteHeader.classList.add('bg-mediterraneo-800/95', 'backdrop-blur-sm', 'shadow-lg');
-        } else {
-          siteHeader.classList.remove('bg-mediterraneo-800/95', 'backdrop-blur-sm', 'shadow-lg');
-        }
+        const solid = window.scrollY > 60;
+        siteHeader.style.backgroundColor = solid ? '#1d4f86f2' : '';
+        const w = document.getElementById('hdr-wrap');
+        if (w) { w.style.paddingTop = solid ? '14px' : '22px'; w.style.paddingBottom = solid ? '14px' : '22px'; }
       }
       window.addEventListener('scroll', updateHeaderBg, { passive: true });
       updateHeaderBg();

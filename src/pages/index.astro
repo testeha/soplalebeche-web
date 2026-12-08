@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import MapaMundo from '../components/MapaMundo.astro';
 
 function slugify(str: string) {
   return str
@@ -13,14 +14,14 @@ function slugify(str: string) {
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const latest = posts[0];
 
 // Carrusel del hero: crónicas elegidas para la portada (aprobadas por Francisco, 2026-12-08).
 // place = nombre corto bajo la barra de progreso; zone = etiqueta «Del archivo · …».
-const heroPicks = [
+const heroPicks: { slug: string; place: string; zone: string; img?: string; alt?: string; pos?: string }[] = [
   { slug: 'letur-pueblo-agua', place: 'Letur', zone: 'Europa' },
-  { slug: 'malawi-karonga-dinosaurios-bicicletas', place: 'Karonga', zone: 'África' },
-  { slug: 'premio-periodismo-manos-unidas', place: 'Recife', zone: 'América' },
+  // img/alt: foto propia de la crónica cuando la portada original tiene poca resolución.
+  { slug: 'malawi-karonga-dinosaurios-bicicletas', place: 'Karonga', zone: 'África', img: '/images/uploads/2019/09/Karonga_2.webp', alt: 'Un hombre en bicicleta por una calle de Karonga, Malawi', pos: 'center 60%' },
+  { slug: 'premio-periodismo-manos-unidas', place: 'Recife', zone: 'América', img: '/images/hero/recife-atardecer.webp', alt: 'Atardecer sobre Recife, Brasil', pos: 'center 35%' },
   { slug: 'primavera-confinada-en-casa', place: 'Famara', zone: 'Europa' },
 ];
 const slides = heroPicks
@@ -41,241 +42,193 @@ posts.forEach((post) => {
 });
 const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 
-// Filas de la sección "Explora por tema": 2 / 3 / 3 / 4 categorías por fila.
-// Es una prueba pensada para las 12 categorías actuales — si el número de
-// categorías cambia bastante en el futuro, hay que revisar este reparto.
-const fila1 = categories.slice(0, 2);
-const fila2 = categories.slice(2, 5);
-const fila3 = categories.slice(5, 8);
-const fila4 = categories.slice(8, 12);
 
-const catColors: Record<string, string> = {
-  'Viajes': 'from-mediterraneo-600 to-mediterraneo-200',
-  'Europa': 'from-mediterraneo-800 to-mediterraneo-400',
-  'Periodismo Social': 'from-oscuro-100 to-terracota-100',
-  'Cuadernos de Viaje': 'from-verde-800 to-verde-400',
-  'Mujeres': 'from-terracota-800 to-terracota-100',
-  'África': 'from-terracota-800 to-terracota-100',
-  'Fotografía': 'from-slate-900 to-slate-700',
-};
 ---
 
 <Layout title="Inicio" transparentHeader={true}>
-  <div id="hero" class="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden bg-mediterraneo-900" style="height: 100vh;" aria-roledescription="carrusel" aria-label="Crónicas del archivo">
-    {slides.map((s, i) => (
-      <div class={`hero-slide${i === 0 ? ' is-on' : ''}`} data-i={i} aria-hidden={i === 0 ? 'false' : 'true'}>
-        <img
-          src={s.post!.data.featuredImage}
-          alt={s.post!.data.title}
-          loading={i === 0 ? 'eager' : 'lazy'}
-          fetchpriority={i === 0 ? 'high' : 'auto'}
-        />
-      </div>
-    ))}
-    <div class="absolute inset-0 bg-gradient-to-t from-mediterraneo-900/90 via-mediterraneo-900/20 to-mediterraneo-900/45"></div>
-    <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent"></div>
-
-    <div class="absolute inset-0 flex items-end">
-      <div class="max-w-6xl mx-auto px-6 w-full pb-24 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-        <div class="relative max-w-xl min-h-[300px]">
-          {slides.map((s, i) => (
-            <div class={`hero-cap${i === 0 ? ' is-on' : ''}`} data-i={i} aria-hidden={i === 0 ? 'false' : 'true'}>
-              <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">
-                Del archivo · {s.zone}
-              </p>
-              <h2 class="font-voice text-4xl text-white mb-3 leading-tight">{s.post!.data.title}</h2>
-              {s.post!.data.excerpt && (
-                <p class="text-white text-sm mb-5 leading-relaxed">{s.post!.data.excerpt}</p>
-              )}
-              <p class="text-white text-sm mb-6">{s.post!.data.author} · {fecha(s.post!.data.pubDate)}</p>
-              <a
-                href={`/historias/${s.post!.data.slug}`}
-                tabindex={i === 0 ? undefined : -1}
-                class="inline-block bg-white text-mediterraneo-800 text-sm font-semibold px-6 py-3 rounded-full hover:bg-arena-50 transition-colors duration-[800ms]"
-              >
-                Leer crónica →
-              </a>
-            </div>
-          ))}
+  <div class="home">
+    <section class="hero" aria-label="Crónicas destacadas" aria-roledescription="carrusel">
+      {slides.map((s, i) => (
+        <div class={`slide${i === 0 ? ' on' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <img src={s.img ?? s.post!.data.featuredImage} alt={s.alt ?? s.post!.data.title} style={s.pos ? `object-position:${s.pos}` : undefined} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
         </div>
-        {slides.length > 1 && (
-          <div class="hero-dots flex gap-3.5" role="tablist" aria-label="Elegir crónica">
+      ))}
+      <div class="cap">
+        <div class="wrap">
+          <div class="captxt">
             {slides.map((s, i) => (
-              <button type="button" role="tab" data-i={i} aria-selected={i === 0 ? 'true' : 'false'} class={i === 0 ? 'is-on' : ''}>
-                {s.place}
-              </button>
+              <div class={`capi${i === 0 ? ' on' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+                <p class="place serif" aria-hidden="true">{s.place}</p>
+                <p class="eyb">Del archivo · {s.zone}</p>
+                <h2 class="serif">{s.post!.data.title}</h2>
+                <p class="meta">{s.post!.data.author} · {fecha(s.post!.data.pubDate)}</p>
+                <a class="btn" href={`/historias/${s.post!.data.slug}`} tabindex={i === 0 ? undefined : -1}>Leer crónica →</a>
+              </div>
             ))}
           </div>
-        )}
+          {slides.length > 1 && (
+            <div class="dots" role="tablist" aria-label="Elegir crónica">
+              {slides.map((s, i) => (
+                <button type="button" role="tab" data-i={i} aria-selected={i === 0 ? 'true' : 'false'} class={i === 0 ? 'on' : ''}>{s.place}</button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
 
-    <a
-      href="#inicio-contenido"
-      class="absolute bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-      aria-label="Ir al contenido"
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5v14M19 12l-7 7-7-7" />
-      </svg>
-    </a>
+    <section class="intro" id="inicio-contenido">
+      <h1 class="sr-only">Soplalebeche</h1>
+      <p class="serif">Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: <em>crónicas de 2015 a 2021.</em></p>
+      <small>Un proyecto con comienzo y fin, escrito por Rocío Periago.</small>
+    </section>
+
+    <section id="cronicas">
+      <div class="sec-h"><h2 class="serif">Últimas crónicas</h2><a class="link-oro" href="/historias">Todas las historias →</a></div>
+      <div class="ed">
+        {recent[0] && (
+          <a class="big" href={`/historias/${recent[0].data.slug}`}>
+            {recent[0].data.featuredImage && <figure><img src={recent[0].data.featuredImage} alt={recent[0].data.title} loading="lazy" /></figure>}
+            <p class="kick">{fecha(recent[0].data.pubDate)}</p>
+            <h3 class="serif">{recent[0].data.title}</h3>
+            {recent[0].data.excerpt && <p>{recent[0].data.excerpt}</p>}
+          </a>
+        )}
+        <div class="side">
+          {recent.slice(1, 3).map((post) => (
+            <a href={`/historias/${post.data.slug}`}>
+              {post.data.featuredImage && <figure><img src={post.data.featuredImage} alt={post.data.title} loading="lazy" /></figure>}
+              <p class="kick">{fecha(post.data.pubDate)}</p>
+              <h3 class="serif">{post.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="temas">
+      <div class="sec-h"><h2 class="serif">Explora por tema</h2><a class="link-oro" href="#mapa">O por lugar, en el mapa →</a></div>
+      <div class="idx">
+        {categories.map(([cat, count]) => (
+          <a href={`/historias/categoria/${slugify(cat)}`} data-img={categoryImages[cat] || ''}>
+            <span class="serif">{cat}</span>
+            <small>{count} {count === 1 ? 'historia' : 'historias'}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+    <img class="peek" id="peek" alt="" aria-hidden="true" />
+
+    <MapaMundo portada={true} />
   </div>
 
-  <section id="inicio-contenido" class="pt-10 mb-14 max-w-2xl mx-auto text-center">
-    <h1 class="font-voice text-4xl text-mediterraneo-800 mb-3">Sopla<em class="italic text-mediterraneo-600">lebeche</em></h1>
-    <p class="text-slate-600 text-lg leading-relaxed">
-      Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: crónicas de 2015 a 2021.
-    </p>
-  </section>
-
-  <section id="ultimas-cronicas" class="mb-14">
-    <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-3 mb-6">
-      <div>
-        <h2 class="font-voice text-3xl text-mediterraneo-800 mb-2">Últimas crónicas</h2>
-        <p class="text-slate-600 text-sm">Lo más reciente del archivo</p>
-      </div>
-      <a href="/historias" class="text-sm font-semibold text-mediterraneo-600">Ver todas las historias →</a>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {recent.map((post) => (
-        <a href={`/historias/${post.data.slug}`} class="bg-white border border-mediterraneo-800/10 rounded-2xl overflow-hidden">
-          {post.data.featuredImage ? (
-            <img src={post.data.featuredImage} alt={post.data.title} class="w-full aspect-[4/3] object-cover" loading="lazy" />
-          ) : (
-            <div class={`aspect-[4/3] bg-gradient-to-br ${catColors[post.data.categories[0]] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-          )}
-          <div class="p-5">
-            <p class="text-[10.5px] font-bold uppercase tracking-wide text-mediterraneo-600 mb-2">{post.data.categories[0]}</p>
-            <h3 class="font-voice text-[1.4rem] font-medium mb-3 leading-snug">{post.data.title}</h3>
-            <div class="w-8 h-0.5 bg-arena-100 mb-3"></div>
-            <p class="text-xs text-[#1d293d]">
-              {new Date(post.data.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="mb-14">
-    <h2 class="font-voice text-3xl text-mediterraneo-800 mb-2">Explora por tema</h2>
-    <p class="text-slate-600 text-sm mb-6">Años de crónicas organizadas por lo que de verdad importa: personas, lugares y causas.</p>
-
-    <div class="space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[260px]">
-        {fila1.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[170px]">
-        {fila2.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[170px]">
-        {fila3.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:h-[150px]">
-        {fila4.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <style is:global>
-    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
-    .hero-slide.is-on{opacity:1}
-    .hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
-    .hero-slide.is-on img{animation:hero-kb 9s ease-out forwards}
-    @keyframes hero-kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
-    .hero-cap{position:absolute;inset:auto 0 0 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.4,0,.2,1),visibility 0s 1s}
-    .hero-cap.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.3s,.3s,0s}
-    .hero-dots button{all:unset;cursor:pointer;position:relative;flex:1 1 0;min-width:0;padding-top:12px;font-size:13px;color:rgba(255,255,255,.7);transition:color .8s}
-    .hero-dots button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.25)}
-    .hero-dots button::after{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--color-arena-100)}
-    .hero-dots button.is-on{color:#fff}
-    .hero-dots button.is-on::after{animation:hero-bar 7s linear forwards}
-    .hero-dots button:focus-visible{outline:2px solid var(--color-arena-100);outline-offset:4px}
-    @keyframes hero-bar{to{width:100%}}
-    @media (min-width:768px){.hero-dots button{flex:0 0 110px}}
-    @media (prefers-reduced-motion: reduce){
-      .hero-slide,.hero-cap{transition:none}
-      .hero-slide.is-on img{animation:none}
-      .hero-dots button.is-on::after{animation:none;width:100%}
+    .home .hero{position:relative;height:100svh;min-height:600px;max-height:980px;overflow:hidden;background:var(--deep);color:#fff;width:100vw;left:50%;transform:translateX(-50%)}
+    .home .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--calm)}
+    .home .slide.on{opacity:1}
+    .home .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+    .home .slide.on img{animation:kb 9s ease-out forwards}
+    @keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+    .home .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a234080 0%,#0a234026 30%,#0a234033 50%,#0a2340e0 100%);pointer-events:none}
+    .home .cap{position:absolute;z-index:3;left:0;right:0;bottom:0}
+    .home .cap .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:clamp(28px,5vh,56px)}
+    .home .captxt{display:grid}
+    .home .capi{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1s var(--calm),visibility 0s 1s}
+    .home .capi.on{opacity:1;visibility:visible;transition:opacity 1s var(--calm) .3s,visibility 0s}
+    .home .eyb{font:600 12px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+    .home .place{font-style:italic;font-weight:300;font-size:clamp(64px,13vw,184px);line-height:.85;letter-spacing:-.02em;margin:0 0 18px -.04em}
+    .home .hero h2{font-weight:400;font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 10px;max-width:22ch;text-wrap:balance}
+    .home .meta{font-size:14px;opacity:.85;margin:0 0 22px}
+    .home .btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:var(--deep);font-weight:600;text-decoration:none;font-size:15px}
+    .home .btn:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+    .home .dots{display:flex;gap:14px}
+    .home .dots button{all:unset;cursor:pointer;width:min(120px,18vw);font-size:13px;color:#ffffffb0;padding-top:12px;position:relative}
+    .home .dots button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#ffffff40}
+    .home .dots button::after{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--sand)}
+    .home .dots button.on{color:#fff}
+    .home .dots button.on::after{animation:bar 7s linear forwards}
+    .home .dots button:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+    @keyframes bar{to{width:100%}}
+    .home .intro{padding-block:clamp(64px,9vw,120px) clamp(40px,6vw,72px)}
+    .home .intro p{font-weight:300;font-size:clamp(28px,3.6vw,48px);line-height:1.15;margin:0;max-width:24ch;text-wrap:balance}
+    .home .intro p em{color:var(--blue)}
+    .home .intro small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
+    .home .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-bottom:28px}
+    .home .sec-h h2{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
+    .home .sec-h a{font-size:15px}
+    body:has(.home) footer{margin-top:0}
+    .home .ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
+    .home .ed a{text-decoration:none;display:block}
+    .home .ed figure{margin:0;overflow:hidden;border-radius:4px}
+    .home .ed img{width:100%;object-fit:cover;transition:transform 1.2s var(--calm)}
+    .home .ed a:hover img{transform:scale(1.03)}
+    .home .big img{aspect-ratio:4/3}
+    .home .side{display:grid;gap:clamp(20px,3vw,36px);align-content:start}
+    .home .side img{aspect-ratio:3/2}
+    .home .kick{font-size:13px;color:var(--soft);margin:14px 0 6px}
+    .home .big h3{font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+    .home .side h3{font-weight:400;font-size:24px;line-height:1.15;margin:0}
+    .home .big p:last-child{color:var(--soft);margin:0;max-width:56ch}
+    .home .idx{columns:2;column-gap:clamp(24px,5vw,72px);padding-bottom:clamp(56px,8vw,104px)}
+    .home .idx a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-inside:avoid;border-bottom:1px solid var(--line);padding:14px 0;text-decoration:none;min-height:44px}
+    .home .idx span{font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.1;transition:transform 1s var(--calm),color 1s var(--calm)}
+    .home .idx small{color:var(--soft);font-size:14px;white-space:nowrap}
+    .home .idx a:hover span,.home .idx a:focus-visible span{transform:translateX(8px);color:var(--blue)}
+    .home .peek{position:fixed;left:0;top:0;width:240px;aspect-ratio:3/2;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s var(--calm);z-index:9;border-radius:2px;border:1px solid var(--line)}
+    @media(max-width:700px){
+      .home .cap .wrap{grid-template-columns:minmax(0,1fr)}
+      .home .dots button{width:auto;flex:1}
+      .home .ed{grid-template-columns:minmax(0,1fr)}
+      .home .idx{columns:1}
+      .home .peek{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .home .slide,.home .capi,.home .ed img,.home .idx span{transition:none}
+      .home .slide.on img,.home .dots button.on::after{animation:none}
+      .home .dots button.on::after{width:100%}
     }
   </style>
 
   <script>
-    const slidesEl = document.querySelectorAll<HTMLElement>('.hero-slide');
-    const capsEl = document.querySelectorAll<HTMLElement>('.hero-cap');
-    const dotsEl = document.querySelectorAll<HTMLButtonElement>('.hero-dots button');
+    const slidesEl = document.querySelectorAll<HTMLElement>('.home .slide');
+    const capsEl = document.querySelectorAll<HTMLElement>('.home .capi');
+    const dotsEl = document.querySelectorAll<HTMLButtonElement>('.home .dots button');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0;
     let timer: number | undefined;
     function show(i: number) {
       cur = i;
-      slidesEl.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.setAttribute('aria-hidden', String(k !== i)); });
+      slidesEl.forEach((el, k) => { el.classList.toggle('on', k === i); el.setAttribute('aria-hidden', String(k !== i)); });
       capsEl.forEach((el, k) => {
-        el.classList.toggle('is-on', k === i);
+        el.classList.toggle('on', k === i);
         el.setAttribute('aria-hidden', String(k !== i));
         const a = el.querySelector('a');
         if (a) { if (k === i) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }
       });
       dotsEl.forEach((el, k) => {
-        el.classList.remove('is-on');
-        void el.offsetWidth; // reinicia la barra de progreso
-        el.classList.toggle('is-on', k === i);
+        el.classList.remove('on');
+        void el.offsetWidth;
+        el.classList.toggle('on', k === i);
         el.setAttribute('aria-selected', String(k === i));
       });
       window.clearTimeout(timer);
       if (!still && slidesEl.length > 1) timer = window.setTimeout(() => show((cur + 1) % slidesEl.length), 7000);
     }
     dotsEl.forEach((el) => el.addEventListener('click', () => show(Number(el.dataset.i))));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) window.clearTimeout(timer); else show(cur);
-    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) window.clearTimeout(timer); else show(cur); });
     if (slidesEl.length) show(0);
+
+    const peek = document.getElementById('peek') as HTMLImageElement | null;
+    const idx = document.querySelector<HTMLElement>('.home .idx');
+    if (peek && idx && window.matchMedia('(hover: hover)').matches) {
+      idx.addEventListener('mousemove', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a');
+        if (!a || !a.dataset.img) { peek.style.opacity = '0'; return; }
+        if (peek.getAttribute('src') !== a.dataset.img) peek.src = a.dataset.img;
+        peek.style.opacity = '1';
+        peek.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 80}px)`;
+      });
+      idx.addEventListener('mouseleave', () => { peek.style.opacity = '0'; });
+    }
   </script>
 </Layout>
