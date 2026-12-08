@@ -50,7 +50,7 @@ const navLinks = [
       rel="stylesheet"
     />
   </head>
-  <body class="bg-crema-50 text-slate-800">
+  <body id="top" class="bg-crema-50 text-slate-800">
     <header
       id="site-header"
       data-transparent={transparentHeader ? 'true' : 'false'}
@@ -75,15 +75,6 @@ const navLinks = [
               ))}
             </nav>
             <div class="justify-self-end flex items-center gap-3">
-              <a
-                href="https://testeha.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hidden md:flex items-center gap-2 text-xs font-medium text-white border border-white/30 rounded-full px-4 py-2.5 hover:bg-white/10 whitespace-nowrap"
-              >
-                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                Un proyecto de Testeha Estudio
-              </a>
               <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-white" aria-label="Abrir menú">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
               </button>
@@ -107,15 +98,6 @@ const navLinks = [
               ))}
             </nav>
             <div class="justify-self-end flex items-center gap-3">
-              <a
-                href="https://testeha.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hidden md:flex items-center gap-2 text-xs font-medium text-mediterraneo-800 border border-mediterraneo-800/15 rounded-full px-4 py-2.5 hover:bg-mediterraneo-50 whitespace-nowrap"
-              >
-                <span class="w-1.5 h-1.5 rounded-full bg-mediterraneo-800 inline-block"></span>
-                Un proyecto de Testeha Estudio
-              </a>
               <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-mediterraneo-800" aria-label="Abrir menú">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
               </button>
@@ -136,23 +118,16 @@ const navLinks = [
           </a>
         ))}
       </nav>
-      <a
-        href="https://testeha.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-6 flex items-center gap-2 text-xs font-medium text-mediterraneo-100 border border-white/25 rounded-full px-4 py-2.5 hover:bg-white/10"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-mediterraneo-100 inline-block"></span>
-        Un proyecto de Testeha Estudio
-      </a>
     </div>
 
     <div id="page-content" class="max-w-6xl mx-auto px-6" style={transparentHeader ? '' : 'padding-top: 120px;'}>
       <main>
         <slot />
       </main>
+    </div>
 
-      <footer class="bg-mediterraneo-800 rounded-3xl my-16 p-11">
+    <footer class="bg-mediterraneo-800 mt-16">
+      <div class="max-w-6xl mx-auto px-6 py-12 md:py-14">
         <div class="flex justify-between items-start gap-8 flex-wrap mb-6">
           <div>
             <Logo variant="dark" height={30} />
@@ -228,15 +203,19 @@ const navLinks = [
           </div>
         </div>
         <div class="border-t border-white/15 pt-4 flex flex-col md:flex-row md:flex-wrap justify-between items-start md:items-center gap-3 text-xs text-mediterraneo-200">
-          <span>© 2026 Soplalebeche — Diseño y desarrollo web <a href="https://testeha.com" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">Testeha Estudio</a></span>
+          <div class="flex flex-col gap-1">
+            <p class="text-sm text-white">Un proyecto de la familia <a href="https://testeha.com" target="_blank" rel="noopener noreferrer" class="text-arena-100 hover:text-white underline underline-offset-4 decoration-white/30">Testeha</a>. Te escuchamos, te hablamos.</p>
+            <span>© 2026 Soplalebeche</span>
+          </div>
           <div class="flex flex-col md:flex-row gap-2 md:gap-4">
             <a href="/aviso-legal" class="hover:text-white">Aviso Legal</a>
             <a href="/politica-privacidad" class="hover:text-white">Política de Privacidad</a>
             <a href="/politica-cookies" class="hover:text-white">Política de Cookies</a>
           </div>
+          <a href="#top" id="volver-arriba" class="text-sm text-arena-100 hover:text-white transition-colors duration-[800ms]">Volver arriba ↑</a>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <div id="lightbox-overlay">
       <span class="lightbox-counter" id="lightbox-counter"></span>
@@ -245,12 +224,6 @@ const navLinks = [
       <img id="lightbox-image" src="" alt="" />
       <button class="lightbox-arrow next" id="lightbox-next" aria-label="Siguiente">&#8250;</button>
     </div>
-
-    <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Volver arriba">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-    </button>
 
     <div id="cookie-banner" class="cookie-banner">
       <p class="cookie-banner-text">
@@ -352,29 +325,6 @@ const navLinks = [
       window.addEventListener('resize', updateParallax);
       updateParallax();
 
-      // ---- Botón "volver arriba" ----
-      const scrollTopBtn = document.getElementById('scroll-top-btn');
-      function updateScrollTopBtn() {
-        if (!scrollTopBtn) return;
-        const cookieBannerEl = document.getElementById('cookie-banner');
-        const cookieVisible = cookieBannerEl?.classList.contains('visible');
-        if (window.scrollY > window.innerHeight * 0.6) {
-          scrollTopBtn.classList.add('visible');
-        } else {
-          scrollTopBtn.classList.remove('visible');
-        }
-        if (cookieVisible && cookieBannerEl) {
-          scrollTopBtn.style.bottom = `${cookieBannerEl.offsetHeight + 40}px`;
-        } else {
-          scrollTopBtn.style.bottom = '';
-        }
-      }
-      scrollTopBtn?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      window.addEventListener('scroll', updateScrollTopBtn, { passive: true });
-      updateScrollTopBtn();
-
       // ---- Header fijo: en páginas con foto de portada, empieza transparente
       // sobre la imagen y se vuelve sólido en cuanto se avanza el scroll ----
       const siteHeader = document.getElementById('site-header');
@@ -450,13 +400,11 @@ const navLinks = [
         localStorage.setItem('cookie-consent', 'aceptado');
         cookieBanner?.classList.remove('visible');
         cargarGoogleAnalytics();
-        updateScrollTopBtn();
       });
 
       document.getElementById('cookie-reject')?.addEventListener('click', () => {
         localStorage.setItem('cookie-consent', 'rechazado');
         cookieBanner?.classList.remove('visible');
-        updateScrollTopBtn();
       });
 
       // ---- Ajuste EXACTO del espacio bajo el header fijo ----
