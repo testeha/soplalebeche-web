@@ -9,7 +9,7 @@ export interface Pais {
 
 export const paises: Pais[] = [
   { code: 'es', nombre: 'España', left: 47.42, top: 38.10 },
-  { code: 'pt', nombre: 'Portugal', left: 45.50, top: 39.27, ciudad: 'Lisboa' },
+  { code: 'pt', nombre: 'Portugal', left: 45.50, top: 39.27, ciudad: 'Coimbra' },
   { code: 'it', nombre: 'Italia', left: 50.05, top: 36.59 },
   { code: 'gr', nombre: 'Grecia', left: 53.85, top: 40.47, ciudad: 'Cícladas' },
   { code: 'tr', nombre: 'Turquía', left: 56.38, top: 39.32, ciudad: 'Estambul' },
