@@ -27,12 +27,11 @@ const suyo = pais ? trazo(dots.filter((d) => d[2] === pais.code)) : '';
     <svg class="mapa-mini-svg" viewBox={`0 20 ${mapa.W} ${mapa.H - 40}`} aria-hidden="true">
       <path d={base} class="mapa-mini-dots" />
       <path d={suyo} class="mapa-mini-dots mapa-mini-dots-on" />
-      <circle cx={pos[0]} cy={pos[1]} r="16" class="mapa-mini-pin" />
+      <circle cx={pos[0]} cy={pos[1]} r="10" class="mapa-mini-pin" />
     </svg>
     <span class="mapa-mini-info">
       <span class="mapa-mini-titulo">Esta crónica en el mapamundi</span>
-      <span class="mapa-mini-pais">{pais.nombre}</span>
-      <span class="mapa-mini-caption">Ver el mapamundi →</span>
+      <span class="mapa-mini-pais">{pais.nombre} · Ver el mapamundi →</span>
     </span>
   </a>
 )}

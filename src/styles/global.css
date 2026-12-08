@@ -20,12 +20,14 @@ body {
   --color-mediterraneo-600: #185FA5;
   --color-mediterraneo-800: #0C447C;
   --color-mediterraneo-900: #042C53;
+  --color-noche: #0A2340;
+  --color-tinta: #10243D;
 
   --color-arena-50: #FAEEDA;
   --color-arena-100: #FAC775;
   --color-arena-400: #BA7517;
 
-  --color-crema-50: #FDFBF7;
+  --color-crema-50: #FBFAF7;
 
   --color-verde-400: #97C459;
   --color-verde-800: #3B6D11;
@@ -155,50 +157,18 @@ body {
   transform: translateY(-0.05em);
 }
 
-/* Minimapa de puntos al final de cada crónica */
-.mapa-mini-block{
-  display:flex;
-  gap:20px;
-  align-items:center;
-  margin-top:32px;
-  padding:16px 0;
-  border-top:1px solid rgb(12 68 124 / .1);
-  text-decoration:none;
-  color:inherit;
-}
-.mapa-mini-svg{ width:200px; height:auto; flex-shrink:0; display:block; }
-.mapa-mini-dots{ fill:none; stroke:#D8CFC2; stroke-width:4.4; stroke-linecap:round; }
-.mapa-mini-dots-on{ stroke:var(--color-mediterraneo-400); stroke-width:5; }
-.mapa-mini-pin{ fill:var(--color-mediterraneo-600); stroke:var(--color-crema-50); stroke-width:4; }
-.mapa-mini-info{ display:flex; flex-direction:column; }
-.mapa-mini-titulo{
-  font-family:'Inter', sans-serif;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--color-mediterraneo-600);
-  margin:0 0 6px;
-}
-.mapa-mini-pais{
-  font-family:'Newsreader', serif;
-  font-size:20px;
-  color:var(--color-mediterraneo-800);
-  margin:0 0 8px;
-  transition:color .8s cubic-bezier(.4,0,.2,1);
-}
-.mapa-mini-block:hover .mapa-mini-pais{ color:var(--color-mediterraneo-600); }
-.mapa-mini-caption{
-  font-family:'Inter', sans-serif;
-  font-size:12px;
-  font-weight:600;
-  color:var(--color-mediterraneo-600);
-}
-
-@media (max-width:520px){
-  .mapa-mini-block{ flex-direction:column; align-items:stretch; }
-  .mapa-mini-svg{ width:100%; }
-}
+/* Minimapa de puntos al final de cada crónica (como .endmap del prototipo) */
+.mapa-mini-block{display:flex;gap:20px;align-items:center;border-block:1px solid var(--line);padding:18px 0;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;margin-top:8px}
+.mapa-mini-svg{width:180px;height:auto;flex:none;display:block}
+.mapa-mini-dots{fill:none;stroke:#d6cec3;stroke-width:4.4;stroke-linecap:round}
+.mapa-mini-dots-on{stroke:#9db6d3;stroke-width:5}
+.mapa-mini-pin{fill:var(--blue);stroke:var(--paper);stroke-width:6}
+.mapa-mini-info{display:flex;flex-direction:column}
+.mapa-mini-titulo{display:block;font:400 20px/1.2 'Newsreader',serif;margin-bottom:4px;transition:color 1s var(--calm)}
+.mapa-mini-block:hover .mapa-mini-titulo{color:var(--blue)}
+.mapa-mini-pais{color:var(--soft)}
+.mapa-mini-caption{color:var(--soft)}
+@media(max-width:600px){.mapa-mini-block{flex-direction:column;align-items:flex-start}.mapa-mini-svg{width:100%}}
 
 /* Parallax de imágenes destacadas */
 .parallax-img{
@@ -343,3 +313,13 @@ body {
 /* Vídeo incrustado en crónicas (antes shortcode [embed] de WordPress) */
 .video-embed{ position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--color-mediterraneo-900); }
 .video-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* Sistema del prototipo aprobado (diciembre 2026) */
+:root{
+  --calm:cubic-bezier(.4,0,.2,1);
+  --paper:#fbfaf7; --ink:#10243d; --soft:#4b5d73; --line:#10243d1f;
+  --blue:#185fa5; --deep:#0a2340; --sand:#f2b84b;
+}
+body{ font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; overflow-x:clip; }
+.serif{ font-family:'Newsreader',Georgia,serif; }
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:max(5vw,16px); }
