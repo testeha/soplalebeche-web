@@ -51,17 +51,9 @@ if (pais) {
       <div class="mapa-mini-pin" style={`left:${pais.left}%; top:${pais.top}%;`}></div>
     </a>
     <div class="mapa-mini-info">
-      <p class="mapa-mini-pais">{pais.nombre}</p>
-      <div class="mapa-mini-datos">
-        {categoriaPrincipal && (
-          <span><strong>Categoría:</strong> {categoriaPrincipal}</span>
-        )}
-        {pais.ciudad && (
-          <span><strong>Ciudad:</strong> {pais.ciudad}</span>
-        )}
-        <span><strong>{count === 1 ? 'Crónica' : 'Crónicas'}:</strong> {count}</span>
-      </div>
-      <a href="/mapamundi" class="mapa-mini-caption">Ver en el mapamundi →</a>
+      <p class="mapa-mini-titulo">Esta crónica en el mapamundi</p>
+      <p class="mapa-mini-pais">{pais.ciudad ? `${pais.ciudad}, ${pais.nombre}` : pais.nombre}</p>
+      <a href="/mapamundi" class="mapa-mini-caption">Ver el mapamundi →</a>
     </div>
   </div>
 )}

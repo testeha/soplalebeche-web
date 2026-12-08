@@ -340,13 +340,9 @@ body {
 /* Mini-mapa + panel de datos del país dentro de cada crónica */
 .mapa-mini-block{
   display:flex;
-  gap:16px;
-  align-items:stretch;
-  margin-bottom:32px;
-  max-width:540px;
-  background:var(--color-mediterraneo-50);
-  border-radius:16px;
-  padding:12px;
+  gap:20px;
+  align-items:center;
+  margin-top:32px;
 }
 .mapa-mini-wrap{
   position:relative;
@@ -382,9 +378,18 @@ body {
   justify-content:center;
   padding:4px 8px 4px 0;
 }
+.mapa-mini-titulo{
+  font-family:'Inter', sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--color-mediterraneo-600);
+  margin:0 0 6px;
+}
 .mapa-mini-pais{
   font-family:'Newsreader', serif;
-  font-size:17px;
+  font-size:20px;
   color:var(--color-mediterraneo-800);
   margin:0 0 8px;
 }
@@ -411,7 +416,7 @@ body {
 .mapa-mini-caption:hover{ text-decoration:underline; }
 
 @media (max-width:520px){
-  .mapa-mini-block{ flex-direction:column; max-width:100%; }
+  .mapa-mini-block{ flex-direction:column; align-items:stretch; }
   .mapa-mini-wrap{ width:100%; }
 }
 

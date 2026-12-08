@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import MapaPost from '../../components/MapaPost.astro';
+import { paises } from '../../data/paises';
 
 function slugify(str: string) {
   return str
@@ -54,6 +55,12 @@ if (related.length < 2) {
 }
 const relatedPosts = related.slice(0, 2);
 
+// Lugar para la línea de datos: mismo criterio que el minimapa (etiqueta de país o crónica de respaldo)
+const pais =
+  paises.find((p) => (post.data.tags || []).includes(p.nombre)) ||
+  paises.find((p) => p.fallbackSlug === post.data.slug);
+const lugar = pais ? (pais.ciudad ? `${pais.ciudad}, ${pais.nombre}` : pais.nombre) : '';
+
 const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', {
   day: 'numeric',
   month: 'long',
@@ -72,7 +79,8 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
         <div class="absolute inset-0 flex items-end">
           <div class="max-w-6xl mx-auto px-6 w-full pb-20 md:pb-24">
             <div class="max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-arena-100 mb-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">
+                <span>Del archivo · </span>
                 {post.data.categories.map((cat: string, i: number) => (
                   <>
                     {i > 0 && <span> · </span>}
@@ -81,7 +89,6 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
                 ))}
               </p>
               <h1 class="font-voice text-3xl md:text-4xl text-white mb-3 leading-tight">{post.data.title}</h1>
-              <p class="text-mediterraneo-100 text-sm">{post.data.author} · {fechaFormateada}</p>
             </div>
           </div>
         </div>
@@ -99,6 +106,7 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
     ) : (
       <div class="mb-10">
         <p class="text-xs font-bold uppercase tracking-wider text-mediterraneo-600 mb-3">
+          <span>Del archivo · </span>
           {post.data.categories.map((cat: string, i: number) => (
             <>
               {i > 0 && <span> · </span>}
@@ -107,12 +115,17 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
           ))}
         </p>
         <h1 class="font-voice text-3xl md:text-4xl text-mediterraneo-800 mb-3 leading-tight">{post.data.title}</h1>
-        <p class="text-sm text-slate-400">{post.data.author} · {fechaFormateada}</p>
       </div>
     )}
 
     <div id="cronica-contenido" class="pt-10">
-      <MapaPost tags={post.data.tags} slug={post.data.slug} />
+      <p class="flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-slate-600 pb-5 mb-8 border-b border-mediterraneo-800/10">
+        <span>
+          {lugar && <><strong class="font-semibold text-mediterraneo-800">{lugar}</strong> · </>}
+          {post.data.author} · <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fechaFormateada}</time>
+        </span>
+        <span class="text-slate-500">Del archivo Soplalebeche, 2015–2021</span>
+      </p>
 
       <div class="article-body font-voice text-lg leading-relaxed text-slate-800 prose-blockquote:border-l-2 prose-blockquote:border-mediterraneo-400 prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-mediterraneo-800 space-y-6">
         <Content />
@@ -130,6 +143,8 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
           ))}
         </div>
       )}
+
+      <MapaPost tags={post.data.tags} slug={post.data.slug} />
 
       {post.data.comments && post.data.comments.length > 0 && (
         <div class="mt-10 border-t border-mediterraneo-800/10 pt-8">
