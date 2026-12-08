@@ -41,23 +41,7 @@ posts.forEach((post) => {
 });
 const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 
-// Filas de la sección "Explora por tema": 2 / 3 / 3 / 4 categorías por fila.
-// Es una prueba pensada para las 12 categorías actuales — si el número de
-// categorías cambia bastante en el futuro, hay que revisar este reparto.
-const fila1 = categories.slice(0, 2);
-const fila2 = categories.slice(2, 5);
-const fila3 = categories.slice(5, 8);
-const fila4 = categories.slice(8, 12);
 
-const catColors: Record<string, string> = {
-  'Viajes': 'from-mediterraneo-600 to-mediterraneo-200',
-  'Europa': 'from-mediterraneo-800 to-mediterraneo-400',
-  'Periodismo Social': 'from-oscuro-100 to-terracota-100',
-  'Cuadernos de Viaje': 'from-verde-800 to-verde-400',
-  'Mujeres': 'from-terracota-800 to-terracota-100',
-  'África': 'from-terracota-800 to-terracota-100',
-  'Fotografía': 'from-slate-900 to-slate-700',
-};
 ---
 
 <Layout title="Inicio" transparentHeader={true}>
@@ -128,100 +112,50 @@ const catColors: Record<string, string> = {
     </p>
   </section>
 
-  <section id="ultimas-cronicas" class="mb-14">
-    <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-3 mb-6">
-      <div>
-        <h2 class="font-voice text-3xl text-mediterraneo-800 mb-2">Últimas crónicas</h2>
-        <p class="text-slate-600 text-sm">Lo más reciente del archivo</p>
-      </div>
-      <a href="/historias" class="text-sm font-semibold text-mediterraneo-600">Ver todas las historias →</a>
+  <section id="ultimas-cronicas" class="mb-16 md:mb-24">
+    <div class="sec-h">
+      <h2 class="font-voice">Últimas crónicas</h2>
+      <a href="/historias">Ver todas las historias →</a>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {recent.map((post) => (
-        <a href={`/historias/${post.data.slug}`} class="bg-white border border-mediterraneo-800/10 rounded-2xl overflow-hidden">
-          {post.data.featuredImage ? (
-            <img src={post.data.featuredImage} alt={post.data.title} class="w-full aspect-[4/3] object-cover" loading="lazy" />
-          ) : (
-            <div class={`aspect-[4/3] bg-gradient-to-br ${catColors[post.data.categories[0]] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
+    <div class="ed">
+      {recent[0] && (
+        <a class="ed-big" href={`/historias/${recent[0].data.slug}`}>
+          {recent[0].data.featuredImage && (
+            <figure><img src={recent[0].data.featuredImage} alt={recent[0].data.title} loading="lazy" /></figure>
           )}
-          <div class="p-5">
-            <p class="text-[10.5px] font-bold uppercase tracking-wide text-mediterraneo-600 mb-2">{post.data.categories[0]}</p>
-            <h3 class="font-voice text-[1.4rem] font-medium mb-3 leading-snug">{post.data.title}</h3>
-            <div class="w-8 h-0.5 bg-arena-100 mb-3"></div>
-            <p class="text-xs text-[#1d293d]">
-              {new Date(post.data.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </p>
-          </div>
+          <p class="ed-kick">{fecha(recent[0].data.pubDate)}</p>
+          <h3 class="font-voice">{recent[0].data.title}</h3>
+          {recent[0].data.excerpt && <p class="ed-lead">{recent[0].data.excerpt}</p>}
         </a>
-      ))}
+      )}
+      <div class="ed-side">
+        {recent.slice(1, 3).map((post) => (
+          <a href={`/historias/${post.data.slug}`}>
+            {post.data.featuredImage && (
+              <figure><img src={post.data.featuredImage} alt={post.data.title} loading="lazy" /></figure>
+            )}
+            <p class="ed-kick">{fecha(post.data.pubDate)}</p>
+            <h3 class="font-voice">{post.data.title}</h3>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="mb-14">
-    <h2 class="font-voice text-3xl text-mediterraneo-800 mb-2">Explora por tema</h2>
-    <p class="text-slate-600 text-sm mb-6">Años de crónicas organizadas por lo que de verdad importa: personas, lugares y causas.</p>
-
-    <div class="space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[260px]">
-        {fila1.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[170px]">
-        {fila2.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[170px]">
-        {fila3.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:h-[150px]">
-        {fila4.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} class="relative rounded-2xl overflow-hidden flex items-end h-[180px] md:h-full">
-            {categoryImages[cat] ? (
-              <img src={categoryImages[cat]} alt={cat} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            ) : (
-              <div class={`absolute inset-0 bg-gradient-to-br ${catColors[cat] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <span class="relative z-10 p-4 font-voice text-white text-lg">{cat}</span>
-            <span class="absolute top-3.5 right-3.5 z-10 text-[10px] font-bold text-mediterraneo-800 bg-white px-2.5 py-1 rounded-full">{count} historias</span>
-          </a>
-        ))}
-      </div>
+  <section id="temas" class="mb-16 md:mb-24">
+    <div class="sec-h">
+      <h2 class="font-voice">Explora por tema</h2>
+      <a href="/mapamundi">O por lugar, en el mapa →</a>
     </div>
+    <div class="idx">
+      {categories.map(([cat, count]) => (
+        <a href={`/historias/categoria/${slugify(cat)}`} data-img={categoryImages[cat] || ''}>
+          <span class="font-voice">{cat}</span>
+          <small>{count} {count === 1 ? 'historia' : 'historias'}</small>
+        </a>
+      ))}
+    </div>
+    <img class="idx-peek" id="idx-peek" alt="" aria-hidden="true" />
   </section>
 
   <style is:global>
@@ -240,7 +174,33 @@ const catColors: Record<string, string> = {
     .hero-dots button:focus-visible{outline:2px solid var(--color-arena-100);outline-offset:4px}
     @keyframes hero-bar{to{width:100%}}
     @media (min-width:768px){.hero-dots button{flex:0 0 110px}}
+    .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid rgb(12 68 124 / .12);padding-top:18px;margin-bottom:28px}
+    .sec-h h2{font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--color-mediterraneo-800);margin:0}
+    .sec-h a{font-size:15px;font-weight:600;color:var(--color-mediterraneo-600)}
+    .ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+    .ed a{display:block;color:inherit}
+    .ed figure{margin:0;overflow:hidden;border-radius:12px}
+    .ed img{width:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+    .ed a:hover img{transform:scale(1.03)}
+    .ed-big img{aspect-ratio:4/3}
+    .ed-side{display:grid;gap:clamp(20px,3vw,36px);align-content:start}
+    .ed-side img{aspect-ratio:3/2}
+    .ed-kick{font-size:13px;color:#5b6b7d;margin:14px 0 6px}
+    .ed-big h3{font-size:clamp(28px,3.2vw,44px);line-height:1.08;margin:0 0 10px;color:var(--color-mediterraneo-800);text-wrap:balance}
+    .ed-side h3{font-size:24px;line-height:1.15;margin:0;color:var(--color-mediterraneo-800)}
+    .ed-lead{color:#4a5a6b;margin:0;max-width:56ch;line-height:1.6}
+    .ed a:hover h3{color:var(--color-mediterraneo-600)}
+    .idx{columns:2;column-gap:clamp(24px,5vw,72px)}
+    .idx a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-inside:avoid;border-bottom:1px solid rgb(12 68 124 / .12);padding:14px 0;min-height:44px;color:var(--color-mediterraneo-800)}
+    .idx span{font-size:clamp(24px,2.6vw,34px);line-height:1.1;transition:transform 1s cubic-bezier(.4,0,.2,1),color 1s cubic-bezier(.4,0,.2,1)}
+    .idx small{color:#5b6b7d;font-size:14px;white-space:nowrap}
+    .idx a:hover span,.idx a:focus-visible span{transform:translateX(8px);color:var(--color-mediterraneo-600)}
+    .idx-peek{position:fixed;left:0;top:0;width:240px;aspect-ratio:3/2;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1);z-index:40;border-radius:12px}
+    @media (max-width:767px){.ed{grid-template-columns:minmax(0,1fr)}.idx{columns:1}.idx-peek{display:none}}
     @media (prefers-reduced-motion: reduce){
+      .ed img,.idx span{transition:none}
+      .ed a:hover img{transform:none}
+      .idx a:hover span{transform:none}
       .hero-slide,.hero-cap{transition:none}
       .hero-slide.is-on img{animation:none}
       .hero-dots button.is-on::after{animation:none;width:100%}
@@ -277,5 +237,19 @@ const catColors: Record<string, string> = {
       if (document.hidden) window.clearTimeout(timer); else show(cur);
     });
     if (slidesEl.length) show(0);
+
+    // Temas: foto del tema al pasar el ratón (solo con puntero fino)
+    const peek = document.getElementById('idx-peek') as HTMLImageElement | null;
+    const idx = document.querySelector<HTMLElement>('.idx');
+    if (peek && idx && window.matchMedia('(hover: hover)').matches) {
+      idx.addEventListener('mousemove', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a');
+        if (!a || !a.dataset.img) { peek.style.opacity = '0'; return; }
+        if (peek.getAttribute('src') !== a.dataset.img) peek.src = a.dataset.img;
+        peek.style.opacity = '1';
+        peek.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 80}px)`;
+      });
+      idx.addEventListener('mouseleave', () => { peek.style.opacity = '0'; });
+    }
   </script>
 </Layout>
