@@ -44,7 +44,7 @@ Un gran porcentaje de la población es negra o mestiza, herederos de los antiguo
 
 Es curioso, pero tiene gran presencia la etapa holandesa, que aunque fue muy breve permitió la libertad de culto e hizo que muchos judíos europeos emigrasen a Brasil, trayendo riquezas y crecimiento. A nivel arquitectónico la etapa holandesa fue intensa, dejando puentes y edificios por la zona antigua, que aún se mantienen y se pueden visitar.
 
-Paseando por el centro se pueden ver bonitas iglesias coloniales como el Patio de São Pedro o la Igreja do Carmo, mercados callejeros como el del barrio de São João, un lugar donde se puede comprar desde ropa interior, menaje para casa, trampas para ratones o juguetes para niños; o el Mercado de São José, de comida y artesanías típicas del nordeste pernambucano. El centro es muy bonito: edificios coloniales y aceras empedradas hacen que la zona histórica recuerde a las [calles de Lisboa](/historias/largo-do-intendente-lisboa), pero siempre con un toque tropical que recuerda que se está en el hemisferio sur.
+Paseando por el centro se pueden ver bonitas iglesias coloniales como el Patio de São Pedro o la Igreja do Carmo, mercados callejeros como el del barrio de São João, un lugar donde se puede comprar desde ropa interior, menaje para casa, trampas para ratones o juguetes para niños; o el Mercado de São José, de comida y artesanías típicas del nordeste pernambucano. El centro es muy bonito: edificios coloniales y aceras empedradas hacen que la zona histórica recuerde a las [calles de Lisboa](/historias/largo-do-intendente-lisboa/), pero siempre con un toque tropical que recuerda que se está en el hemisferio sur.
 
 > **Por la noche el esa zona se llena de gente joven. Fiesta, música en directo, ambiente alternativo, grupos de personas patinando o tomando una cerveza en la calle.**
 
@@ -66,6 +66,6 @@ Es en estas barriadas donde vive la mayoría de los habitantes de Recife. Muchas
 
 Ciudad de contrastes, colorida y alegre. Famosa por el gran número de ingenios azucareros que tiene, se pueden ver desde la carretera las verdes extensiones de caña de azúcar. Tiene a la vecina **Olinda** muy cerquita, una preciosa ciudad colonial y turística, conocida por su carnaval con figuras de gigantes y cabezudos.
 
-Las playas de esta zona del nordeste son de aguas azules, y aunque en algunas está prohibido el baño por la presencia de tiburones, otras son más [orientadas a los turistas como Porto de Galinhas](/historias/puerto-de-gallinas-mejor-playa-brasil) y no tienen ningún peligro.
+Las playas de esta zona del nordeste son de aguas azules, y aunque en algunas está prohibido el baño por la presencia de tiburones, otras son más [orientadas a los turistas como Porto de Galinhas](/historias/puerto-de-gallinas-mejor-playa-brasil/) y no tienen ningún peligro.
 
-Recife es una ciudad de contrastes, donde las raíces africanas de Brasil se mezclan con la cultura europea y de las poblaciones indígenas, muy interesante para conocer la realidad del [nordeste brasileiro](/historias/joao-pessoa-ciudad-donde-nace-sol).
+Recife es una ciudad de contrastes, donde las raíces africanas de Brasil se mezclan con la cultura europea y de las poblaciones indígenas, muy interesante para conocer la realidad del [nordeste brasileiro](/historias/joao-pessoa-ciudad-donde-nace-sol/).

@@ -41,7 +41,7 @@ const catColors: Record<string, string> = {
 
 <Layout title={`#${tagName}`} description={`Crónicas etiquetadas con ${tagName}`} noindex={true}>
   <section class="mb-14">
-    <a href="/historias" class="text-sm font-semibold text-mediterraneo-600 mb-4 inline-block">← Ver todas las historias</a>
+    <a href="/historias/" class="text-sm font-semibold text-mediterraneo-600 mb-4 inline-block">← Ver todas las historias</a>
     <p class="text-xs font-bold uppercase tracking-wider text-arena-400 mb-3">Etiqueta</p>
     <h1 class="font-voice text-4xl text-mediterraneo-800 mb-3">#{tagName}</h1>
     <p class="text-slate-600 max-w-xl">
@@ -51,7 +51,7 @@ const catColors: Record<string, string> = {
 
   <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
     {posts.map((post) => (
-      <a href={`/historias/${post.data.slug}`} class="bg-white border border-mediterraneo-800/10 rounded-2xl overflow-hidden">
+      <a href={`/historias/${post.data.slug}/`} class="bg-white border border-mediterraneo-800/10 rounded-2xl overflow-hidden">
         {post.data.featuredImage ? (
           <img
             src={post.data.featuredImage}

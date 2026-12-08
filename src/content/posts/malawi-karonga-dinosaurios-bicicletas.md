@@ -21,7 +21,7 @@ excerpt: Malawi es un pequeño país africano, sin salida al mar y que se encuen
   en la parte suroriental del continente. Rodeado por Tanzania, Zambia y…
 ---
 
-[Malawi es un pequeño país africano](/historias/malawi-africa), sin salida al mar y que se encuentra en la parte suroriental del continente. Rodeado por Tanzania, Zambia y Mozambique, pasa desapercibido en el mapa, donde apenas se ve como una delgada línea junto a una alargada mancha azul. Sin embargo, aquí viven aproximadamente 19 millones de personas, y esa mancha que se ve en los mapas es el Lago Malawi, el tercero más grande de África y la principal fuente de alimentación y economía del país.
+[Malawi es un pequeño país africano](/historias/malawi-africa/), sin salida al mar y que se encuentra en la parte suroriental del continente. Rodeado por Tanzania, Zambia y Mozambique, pasa desapercibido en el mapa, donde apenas se ve como una delgada línea junto a una alargada mancha azul. Sin embargo, aquí viven aproximadamente 19 millones de personas, y esa mancha que se ve en los mapas es el Lago Malawi, el tercero más grande de África y la principal fuente de alimentación y economía del país.
 > **Al llegar a Malawi, lo primero que me llama la atención es la cantidad de bicicletas que hay y que de repente, las montañas que veníamos recorriendo, llenas de vegetación y plantaciones de té han desaparecido. Entro al país es por el norte, por *Songwe border*, la frontera con Tanzania, una llanura de campos de cultivo, sin colinas ni elevaciones a la vista.**
 
 En la frontera encuentro algunos autobuses enormes, con grandes faros y parachoques que parecen sacados de Mad Max, y que realizan el recorrido Lilongwe-Dar Es Salaam por carretera. También hay varios trailers de mercancías esperando para pasar y algunos coches, sobre todo taxi compartidos que van a Karonga, la primera población grande hacia el sur, aunque la mayoría de la gente va andando o en bici.
@@ -45,7 +45,7 @@ Karonga no tiene mucho más para ver, aunque el lago Malawi también está basta
 
 Pequeños comercios, un banco y cada pocos metros, unas casetas rojas donde comprar internet bundles, los bonos para recargar los datos del móvil. Porque aquí prácticamente todo el mundo tiene un teléfono.
 
-Las bicicletas llenan la calles, levantando un polvo rojizo cuando pasan. En la estación, los conductores y comisionistas de los minibuses organizan a los viajeros y bultos a voces, negociando los precios y cubriendo rápidamente todas las plazas. Adultos y niños, animales, paquetes y cualquier cosa que se pueda transportar: como expertos jugadores de tetris, van colocando las piezas haciendo huecos imposibles para el próximo viajero que quiera subir. Esto es parte de la rutina diaria. [Bienvenidos a Malawi](/historias/preparando-un-viaje-a-tanzania-y-malawi).
+Las bicicletas llenan la calles, levantando un polvo rojizo cuando pasan. En la estación, los conductores y comisionistas de los minibuses organizan a los viajeros y bultos a voces, negociando los precios y cubriendo rápidamente todas las plazas. Adultos y niños, animales, paquetes y cualquier cosa que se pueda transportar: como expertos jugadores de tetris, van colocando las piezas haciendo huecos imposibles para el próximo viajero que quiera subir. Esto es parte de la rutina diaria. [Bienvenidos a Malawi](/historias/preparando-un-viaje-a-tanzania-y-malawi/).
 
 <div class="gallery-grid">
 

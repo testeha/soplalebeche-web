@@ -21,7 +21,7 @@ excerpt: Camino del desierto, viniendo desde Marrakech hay que atravesar el Alto
   la cordillera que cruza el país, con sus cumbres nevadas que llegan a tener…
 ---
 
-Camino del desierto, [viniendo desde Marrakech](/historias/cuadernos-viaje-marruecos-marrakech) hay que atravesar el Alto Atlas, la cordillera que cruza el país, con sus cumbres nevadas que llegan a tener más de 4000 m de altitud, con una parada en el puerto de Tizi-N’Tichka, que está a 2000 m para descansar un poco del mareo de la curvas.
+Camino del desierto, [viniendo desde Marrakech](/historias/cuadernos-viaje-marruecos-marrakech/) hay que atravesar el Alto Atlas, la cordillera que cruza el país, con sus cumbres nevadas que llegan a tener más de 4000 m de altitud, con una parada en el puerto de Tizi-N’Tichka, que está a 2000 m para descansar un poco del mareo de la curvas.
 
 Al adentrarte en estas serpenteantes carreteras de montaña, descubres un Marruecos rural, predominantemente agrícola. Pequeños pueblos se suceden, y es común encontrarse pequeñas cooperativas que elaboran aceite de argán y en las orillas de la carretera puestos donde se vende bisutería bereber y fósiles.
 
@@ -43,7 +43,7 @@ Pozos excavados en el suelo o poblados de cuatro casas donde invariablemente aso
 
 > **De la nada, surgen enormes dunas de arena, que con los rayos del sol tienen una tonalidad entre dorado y naranja brillante.**
 
-Dromedarios paciendo tranquilamente en su parte más baja, un par de coches y un edificio en tonos terrosos que resulta ser un albergue, donde se puede dormir y [desde donde salen diferentes rutas](/historias/marruecos-turismo-sostenible). A partir de allí, nos encaminamos hacia el interior de las dunas en dromedario, andando pausadamente pero de manera continua. Los dromedarios (los que tienen una sola joroba), son uno de los animales más representativos de esta zona, pueden vivir unos 20-25 años, y es asombrosa la fuerza que pueden cargar sobre sus espaldas. Sirven para llevar la carga, de medio de transporte o para alimento, aunque es un plato reservado sobre todo para las grandes ceremonias u ocasiones especiales, no sé si por el tamaño o la complejidad para prepararlo.
+Dromedarios paciendo tranquilamente en su parte más baja, un par de coches y un edificio en tonos terrosos que resulta ser un albergue, donde se puede dormir y [desde donde salen diferentes rutas](/historias/marruecos-turismo-sostenible/). A partir de allí, nos encaminamos hacia el interior de las dunas en dromedario, andando pausadamente pero de manera continua. Los dromedarios (los que tienen una sola joroba), son uno de los animales más representativos de esta zona, pueden vivir unos 20-25 años, y es asombrosa la fuerza que pueden cargar sobre sus espaldas. Sirven para llevar la carga, de medio de transporte o para alimento, aunque es un plato reservado sobre todo para las grandes ceremonias u ocasiones especiales, no sé si por el tamaño o la complejidad para prepararlo.
 
 En las dunas, la tranquilidad solo se rompe por las voces de la gente que forma el grupo. La arena es tan dorada que parece de mentira, y los pies se hunden al intentar subir a una duna, haciendo muy fatigoso el camino de ascenso, aunque luego puedes bajar revolcándote o incluso dejándote deslizar en una tabla de snowboard. El sol se oculta y la temperatura cae de golpe.
 

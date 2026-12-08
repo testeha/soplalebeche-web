@@ -133,7 +133,7 @@ import Layout from '../layouts/Layout.astro';
 
         <label class="flex items-start gap-2.5 text-sm text-slate-600">
           <input type="checkbox" required class="mt-0.5" />
-          He leído y acepto la <a href="/politica-privacidad" class="text-mediterraneo-600 underline hover:text-mediterraneo-800">política de privacidad</a>
+          He leído y acepto la <a href="/politica-privacidad/" class="text-mediterraneo-600 underline hover:text-mediterraneo-800">política de privacidad</a>
         </label>
 
         <button
@@ -198,7 +198,7 @@ import Layout from '../layouts/Layout.astro';
         });
 
         if (response.ok) {
-          window.location.href = '/gracias';
+          window.location.href = '/gracias/';
         } else {
           throw new Error('Formspree respondió con error');
         }
