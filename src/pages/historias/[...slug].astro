@@ -59,7 +59,8 @@ const relatedPosts = related.slice(0, 2);
 const pais =
   paises.find((p) => (post.data.tags || []).includes(p.nombre)) ||
   paises.find((p) => p.fallbackSlug === post.data.slug);
-const lugar = pais ? (pais.ciudad ? `${pais.ciudad}, ${pais.nombre}` : pais.nombre) : '';
+// Solo el país: la ciudad de paises.ts es la del punto del mapamundi, no la de cada crónica
+const lugar = pais ? pais.nombre : '';
 
 const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', {
   day: 'numeric',
