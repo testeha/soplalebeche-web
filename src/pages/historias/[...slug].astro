@@ -61,7 +61,19 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
 });
 ---
 
-<Layout title={seoTitle} description={seoDescription} transparentHeader={tieneFoto}>
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  transparentHeader={tieneFoto}
+  image={post.data.featuredImage}
+  article={{
+    headline: post.data.title,
+    published: post.data.pubDate,
+    author: post.data.author,
+    section: post.data.categories[0],
+    tags: post.data.tags,
+  }}
+>
   <article class="max-w-2xl mx-auto">
     {tieneFoto ? (
       <div class="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden" style="height: 82vh;">

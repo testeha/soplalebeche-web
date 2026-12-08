@@ -7,6 +7,8 @@ interface Props {
   description?: string;
   transparentHeader?: boolean;
   noindex?: boolean;
+  image?: string; // imagen para compartir (ruta /images/... o URL absoluta)
+  article?: { published: Date; author: string; section?: string; tags?: string[]; headline: string };
 }
 
 const {
@@ -14,10 +16,39 @@ const {
   description = "Viajes y buenas historias con nombre de viento del sur",
   transparentHeader = false,
   noindex = false,
+  image = '/images/uploads/2021/07/Letur_6.webp',
+  article,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const canonicalURL = new URL(pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
+const fullTitle = `${title} · Soplalebeche`;
+
+// Datos estructurados (schema.org): artículo en cada crónica, sitio web en el resto
+const jsonLd = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: article.headline,
+      description,
+      image: [imageURL.href],
+      datePublished: article.published.toISOString().slice(0, 10),
+      author: { '@type': 'Person', name: article.author, url: 'https://rocioperiago.com' },
+      publisher: { '@type': 'Organization', name: 'Soplalebeche', url: Astro.site?.href },
+      mainEntityOfPage: canonicalURL.href,
+      inLanguage: 'es',
+      ...(article.section ? { articleSection: article.section } : {}),
+      ...(article.tags?.length ? { keywords: article.tags.join(', ') } : {}),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Soplalebeche',
+      url: Astro.site?.href,
+      inLanguage: 'es',
+      author: { '@type': 'Person', name: 'Rocío Periago', url: 'https://rocioperiago.com' },
+    };
 function isActive(href: string) {
   if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(href + '/');
@@ -41,7 +72,22 @@ const navLinks = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <title>{title} · Soplalebeche</title>
+    <title>{fullTitle}</title>
+
+    <meta property="og:site_name" content="Soplalebeche" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article && <meta property="article:author" content={article.author} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
