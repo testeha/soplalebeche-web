@@ -1,7 +1,8 @@
 ---
-import worldMapBase from '../data/world-map-base.svg?raw';
+// Minimapa de puntos al final de cada crónica: el país de la crónica en arena
+// y su punto, sobre la misma rejilla que el mapamundi.
+import mapa from '../data/mapa-puntos.json';
 import { paises } from '../data/paises';
-import { getCollection } from 'astro:content';
 
 interface Props {
   tags?: string[];
@@ -13,47 +14,25 @@ const { tags = [], slug } = Astro.props;
 const pais =
   paises.find((p) => tags.includes(p.nombre)) ||
   paises.find((p) => p.fallbackSlug === slug);
+const pos = pais ? (mapa.pos as Record<string, number[]>)[pais.code] : undefined;
 
-let svgConCrónica = '';
-let categoriaPrincipal = '';
-let count = 0;
-
-if (pais) {
-  const re1 = new RegExp(`(<path id="${pais.code}")`, 'g');
-  const re2 = new RegExp(`(<g id="${pais.code}")>`, 'g');
-  svgConCrónica = worldMapBase
-    .replace(re1, '$1 class="highlight"')
-    .replace(re2, '$1 class="highlight">');
-
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
-  const matches = posts.filter((p) => (p.data.tags || []).includes(pais.nombre));
-
-  if (matches.length > 0) {
-    count = matches.length;
-    const catCounts: Record<string, number> = {};
-    matches.forEach((p) => {
-      p.data.categories.forEach((c) => {
-        catCounts[c] = (catCounts[c] || 0) + 1;
-      });
-    });
-    categoriaPrincipal = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-  } else {
-    // caso Tanzania: sin match por etiqueta, contamos al menos la crónica del fallback
-    count = 1;
-  }
-}
+const trazo = (lista: (string | number)[][]) => lista.map((d) => `M${d[0]} ${d[1]}h0`).join('');
+const dots = mapa.dots as (string | number)[][];
+const base = pais ? trazo(dots.filter((d) => d[2] !== pais.code)) : '';
+const suyo = pais ? trazo(dots.filter((d) => d[2] === pais.code)) : '';
 ---
 
-{pais && (
-  <div class="mapa-mini-block">
-    <a href="/mapamundi" class="mapa-mini-wrap">
-      <Fragment set:html={svgConCrónica} />
-      <div class="mapa-mini-pin" style={`left:${pais.left}%; top:${pais.top}%;`}></div>
-    </a>
-    <div class="mapa-mini-info">
-      <p class="mapa-mini-titulo">Esta crónica en el mapamundi</p>
-      <p class="mapa-mini-pais">{pais.ciudad ? `${pais.ciudad}, ${pais.nombre}` : pais.nombre}</p>
-      <a href="/mapamundi" class="mapa-mini-caption">Ver el mapamundi →</a>
-    </div>
-  </div>
+{pais && pos && (
+  <a href="/mapamundi" class="mapa-mini-block">
+    <svg class="mapa-mini-svg" viewBox={`0 20 ${mapa.W} ${mapa.H - 40}`} aria-hidden="true">
+      <path d={base} class="mapa-mini-dots" />
+      <path d={suyo} class="mapa-mini-dots mapa-mini-dots-on" />
+      <circle cx={pos[0]} cy={pos[1]} r="16" class="mapa-mini-pin" />
+    </svg>
+    <span class="mapa-mini-info">
+      <span class="mapa-mini-titulo">Esta crónica en el mapamundi</span>
+      <span class="mapa-mini-pais">{pais.ciudad ? `${pais.ciudad}, ${pais.nombre}` : pais.nombre}</span>
+      <span class="mapa-mini-caption">Ver el mapamundi →</span>
+    </span>
+  </a>
 )}

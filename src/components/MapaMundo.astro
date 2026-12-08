@@ -1,83 +1,201 @@
 ---
-import worldMapSvgRaw from '../data/world-map.svg?raw';
+// Mapamundi de puntos (banda noche). La rejilla de puntos y las posiciones
+// salen de src/data/mapa-puntos.json (scripts/generar-mapa-puntos.mjs).
+// Gesto de movimiento de la web: las rutas desde Madrid se dibujan una sola vez
+// al entrar en pantalla. Con movimiento reducido aparecen ya dibujadas.
+import mapa from '../data/mapa-puntos.json';
 import { paises } from '../data/paises';
 import { getCollection } from 'astro:content';
 
-// Forzamos que el SVG "recorte" en vez de dejar huecos en blanco cuando el
-// contenedor tiene una proporción distinta a la del propio mapa (así, en
-// móvil, podemos hacerlo más alto sin que aparezcan franjas vacías).
-const worldMapSvg = worldMapSvgRaw.replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"');
-
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 
+// Misma regla de siempre: la crónica más reciente etiquetada con el país,
+// o la crónica de respaldo si no hay ninguna etiquetada.
 const pines = paises
   .map((pais) => {
-    let matches = posts.filter((p) => (p.data.tags || []).includes(pais.nombre));
-    matches = matches.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-    let representative = matches[0];
-    let count = matches.length;
-
-    if (!representative && pais.fallbackSlug) {
-      representative = posts.find((p) => p.data.slug === pais.fallbackSlug);
-      count = representative ? 1 : 0;
-    }
-
-    return { ...pais, post: representative, count };
+    const matches = posts
+      .filter((p) => (p.data.tags || []).includes(pais.nombre))
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    let post = matches[0];
+    if (!post && pais.fallbackSlug) post = posts.find((p) => p.data.slug === pais.fallbackSlug);
+    const pos = (mapa.pos as Record<string, number[]>)[pais.code];
+    return { ...pais, post, pos };
   })
-  .filter((p) => p.post);
+  .filter((p) => p.post && p.pos);
+
+const conCronica = new Set(pines.map((p) => p.code));
+const continentes: Record<string, string> = {
+  es: 'Europa', pt: 'Europa', it: 'Europa', gr: 'Europa', tr: 'Europa', rs: 'Europa',
+  ma: 'África', cv: 'África', mw: 'África', tz: 'África',
+  co: 'América', ec: 'América', br: 'América', ph: 'Asia',
+};
+const numContinentes = new Set(pines.map((p) => continentes[p.code]).filter(Boolean)).size;
+const numCronicas = new Set(pines.map((p) => p.post!.data.slug)).size;
+
+// Todos los puntos en dos trazos: un subtrazo de longitud 0 por punto,
+// con extremo redondo. Mucho más ligero que miles de <circle>.
+const trazo = (lista: (string | number)[][]) => lista.map((d) => `M${d[0]} ${d[1]}h0`).join('');
+const base = trazo((mapa.dots as (string | number)[][]).filter((d) => !conCronica.has(d[2] as string)));
+const visitados = trazo((mapa.dots as (string | number)[][]).filter((d) => conCronica.has(d[2] as string)));
+
+const madrid = mapa.pos.madrid as number[];
+const rutas = pines.map((p, i) => {
+  const [x, y] = p.pos!;
+  const mx = (madrid[0] + x) / 2, my = (madrid[1] + y) / 2;
+  const dist = Math.hypot(x - madrid[0], y - madrid[1]);
+  const lift = Math.min(110, dist * 0.35) + 6;
+  return { d: `M${madrid[0]},${madrid[1]} Q${mx},${my - lift} ${x},${y}`, l: Math.round(dist * 1.4 + 20), i };
+});
+const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciudad}` : p.nombre);
 ---
 
-<div class="map-wrap">
-  <Fragment set:html={worldMapSvg} />
-  {pines.map((p) => (
-    <button
-      class="pin"
-      style={`left:${p.left}%; top:${p.top}%;`}
-      data-categoria={p.post!.data.categories[0]}
-      data-pais={p.nombre}
-      data-ciudad={p.ciudad || ''}
-      data-titulo={p.post!.data.title}
-      data-slug={p.post!.data.slug}
-      aria-label={`Ver crónica de ${p.nombre}`}
-    >
-      <div class="pin-pulse"></div>
-      <div class="pin-dot"></div>
-      <div class="tooltip">
-        <p class="cat">{p.post!.data.categories[0]} · {p.nombre}{p.ciudad ? ` · ${p.ciudad}` : ''}</p>
-        <p class="titulo">{p.post!.data.title}</p>
-        <a class="cta" href={`/historias/${p.post!.data.slug}`}>Leer crónica →</a>
+<section class="mm relative left-1/2 -translate-x-1/2 w-screen" aria-labelledby="mm-titulo">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mm-head">
+      <div>
+        <h1 id="mm-titulo" class="font-voice">Mapamundi</h1>
+        <p class="mm-lede">Toca un punto o un nombre para abrir la crónica.</p>
       </div>
-    </button>
-  ))}
-</div>
+      <dl class="mm-stats">
+        <div><dt>países</dt><dd>{pines.length}</dd></div>
+        <div><dt>continentes</dt><dd>{numContinentes}</dd></div>
+        <div><dt>crónicas</dt><dd>{numCronicas}</dd></div>
+      </dl>
+    </div>
 
-<!-- Tarjeta de información compartida: se rellena al tocar un pin (pensada para móvil, sin hover) -->
-<div id="mapa-info-card" class="mapa-info-card hidden">
-  <p id="mapa-info-cat" class="mapa-info-cat"></p>
-  <p id="mapa-info-titulo" class="mapa-info-titulo"></p>
-  <a id="mapa-info-cta" href="#" class="mapa-info-cta">Leer crónica →</a>
-</div>
+    <div class="mm-scroll" id="mm-scroll">
+      <div class="mm-fig" id="mm-fig">
+        <svg viewBox={`0 20 ${mapa.W} ${mapa.H - 40}`} role="img" aria-label="Mapa de puntos con los países de las crónicas y las rutas desde Madrid">
+          <path d={base} class="mm-dots" />
+          <path d={visitados} class="mm-dots mm-dots-on" />
+          <g>
+            {rutas.map((r) => <path class="mm-arc" d={r.d} style={`--l:${r.l};--i:${r.i}`} />)}
+          </g>
+          <g class="mm-home">
+            <circle cx={madrid[0]} cy={madrid[1]} r="3.2" />
+            <text x={madrid[0] - 8} y={madrid[1] - 8} text-anchor="end">Madrid</text>
+          </g>
+          {pines.map((p, i) => (
+            <a href={`/historias/${p.post!.data.slug}`} class="mm-pin" data-i={i} aria-label={`${lugar(p)}: ${p.post!.data.title}`}>
+              <circle class="mm-halo" cx={p.pos![0]} cy={p.pos![1]} r="5" />
+              <circle class="mm-core" cx={p.pos![0]} cy={p.pos![1]} r="4" />
+              <circle cx={p.pos![0]} cy={p.pos![1]} r="12" fill="transparent" />
+            </a>
+          ))}
+        </svg>
+        {pines.map((p, i) => (
+          <div class="mm-card" data-i={i} data-x={p.pos![0]} data-y={p.pos![1]} aria-hidden="true">
+            {p.post!.data.featuredImage && <img src={p.post!.data.featuredImage} alt="" loading="lazy" />}
+            <div><small>{lugar(p)}</small><p>{p.post!.data.title}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <ul class="mm-list">
+      {pines.map((p, i) => (
+        <li>
+          <a href={`/historias/${p.post!.data.slug}`} data-i={i}>
+            <small>{lugar(p)}</small>
+            <span>{p.post!.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .mm { background: var(--color-mediterraneo-900); color: #eaf1f8; padding: clamp(112px, 12vw, 150px) 0 clamp(56px, 8vw, 104px); }
+  .mm-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 24px; }
+  .mm h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.02; margin: 0 0 12px; color: #fff; }
+  .mm-lede { color: #b9c8d8; margin: 0; }
+  .mm-stats { display: flex; gap: clamp(24px, 5vw, 56px); margin: 0; }
+  .mm-stats div { display: flex; flex-direction: column-reverse; }
+  .mm-stats dd { margin: 0; font: 300 clamp(36px, 4.5vw, 56px)/1 'Newsreader', serif; color: #fff; }
+  .mm-stats dt { font-size: 14px; color: #b9c8d8; }
+  .mm-scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+  .mm-fig { position: relative; min-width: 640px; }
+  .mm-fig svg { width: 100%; height: auto; display: block; }
+  .mm-dots { fill: none; stroke: #4a6f99; stroke-width: 3.8; stroke-linecap: round; }
+  .mm-dots-on { stroke: var(--color-arena-100); stroke-width: 4.8; }
+  .mm-arc { fill: none; stroke: var(--color-arena-100); stroke-width: 1.1; opacity: .75; stroke-dasharray: var(--l); stroke-dashoffset: var(--l); }
+  .mm-go .mm-arc { animation: mm-draw 1.6s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i) * .12s); }
+  @keyframes mm-draw { to { stroke-dashoffset: 0; } }
+  .mm-home circle { fill: var(--color-arena-100); }
+  .mm-home text { fill: #fff; font: 12px 'Inter', sans-serif; }
+  .mm-pin { cursor: pointer; outline: none; }
+  .mm-core { fill: #fff; stroke: var(--color-mediterraneo-900); stroke-width: 1.5; transition: r 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-halo { fill: none; stroke: var(--color-arena-100); stroke-width: 1.2; opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1), r 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-pin.is-hot .mm-core { r: 6; }
+  .mm-pin.is-hot .mm-halo { opacity: .9; r: 12; }
+  .mm-card { position: absolute; width: 250px; background: #fff; color: var(--color-mediterraneo-900); border-radius: 4px; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity 1s cubic-bezier(.4, 0, .2, 1), transform 1s cubic-bezier(.4, 0, .2, 1); pointer-events: none; z-index: 4; }
+  .mm-card.is-on { opacity: 1; transform: none; }
+  .mm-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .mm-card div { padding: 12px 14px 14px; }
+  .mm-card small { font-size: 12px; color: #4b5d73; }
+  .mm-card p { font: 400 19px/1.2 'Newsreader', serif; margin: 4px 0 0; }
+  .mm-list { list-style: none; margin: 24px 0 0; padding: 0; columns: 3; column-gap: 28px; border-top: 1px solid #ffffff22; }
+  .mm-list li { break-inside: avoid; border-bottom: 1px solid #ffffff22; }
+  .mm-list a { display: block; padding: 11px 4px; min-height: 44px; text-decoration: none; color: inherit; transition: background-color 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-list small { display: block; font-size: 12px; color: #93a9c0; }
+  .mm-list span { font: 400 17px/1.25 'Newsreader', serif; transition: color 1s cubic-bezier(.4, 0, .2, 1); }
+  .mm-list a:hover, .mm-list a:focus-visible, .mm-list a.is-hot { background: #ffffff0d; outline: none; }
+  .mm-list a.is-hot span, .mm-list a:focus-visible span { color: var(--color-arena-100); }
+  @media (max-width: 900px) { .mm-list { columns: 2; } }
+  @media (max-width: 600px) { .mm-list { columns: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mm-arc { stroke-dashoffset: 0; }
+    .mm-go .mm-arc { animation: none; }
+    .mm-core, .mm-halo, .mm-card, .mm-list a, .mm-list span { transition: none; }
+  }
+</style>
 
 <script>
-  const pins = document.querySelectorAll<HTMLButtonElement>('.pin');
-  const card = document.getElementById('mapa-info-card');
-  const cardCat = document.getElementById('mapa-info-cat');
-  const cardTitulo = document.getElementById('mapa-info-titulo');
-  const cardCta = document.getElementById('mapa-info-cta') as HTMLAnchorElement;
+  const fig = document.getElementById('mm-fig');
+  const svg = fig?.querySelector('svg');
+  const pins = document.querySelectorAll<SVGAElement>('.mm-pin');
+  const cards = document.querySelectorAll<HTMLElement>('.mm-card');
+  const links = document.querySelectorAll<HTMLAnchorElement>('.mm-list a');
 
-  pins.forEach((pin) => {
-    pin.addEventListener('click', (e) => {
-      // Si el clic viene del propio enlace "Leer crónica" del tooltip, dejar que navegue con normalidad
-      if ((e.target as HTMLElement).closest('.cta')) return;
+  // En móvil el mapa se desplaza en horizontal: lo centramos en Madrid y Europa
+  const sc = document.getElementById('mm-scroll');
+  if (sc && svg && sc.scrollWidth > sc.clientWidth) {
+    sc.scrollLeft = svg.getBoundingClientRect().width * 0.47 - sc.clientWidth * 0.45;
+  }
 
-      e.preventDefault();
-      const { categoria, pais, ciudad, titulo, slug } = pin.dataset;
-      if (cardCat) cardCat.textContent = `${categoria} · ${pais}${ciudad ? ` · ${ciudad}` : ''}`;
-      if (cardTitulo) cardTitulo.textContent = titulo || '';
-      if (cardCta) cardCta.href = `/historias/${slug}`;
-      card?.classList.remove('hidden');
-      card?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+  // Rutas: se dibujan una sola vez al entrar en pantalla
+  if (svg && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { fig!.classList.add('mm-go'); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(svg);
+  } else fig?.classList.add('mm-go');
+
+  function hot(i: number) {
+    pins.forEach((p) => p.classList.toggle('is-hot', Number(p.dataset.i) === i));
+    links.forEach((a) => a.classList.toggle('is-hot', Number(a.dataset.i) === i));
+    cards.forEach((c) => c.classList.remove('is-on'));
+    if (i < 0 || !svg) return;
+    const card = cards[i];
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const sx = r.width / vb.width, sy = r.height / vb.height;
+    const x = Number(card.dataset.x), y = Number(card.dataset.y) - vb.y;
+    let left = x * sx + 16;
+    if (left + 260 > r.width) left = x * sx - 266;
+    const top = Math.max(0, Math.min(y * sy - 40, r.height - card.offsetHeight - 4));
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
+    card.classList.add('is-on');
+  }
+  const idx = (el: Element | null) => (el ? Number((el as HTMLElement).dataset.i) : -1);
+  fig?.addEventListener('mouseover', (e) => { const p = (e.target as Element).closest('.mm-pin'); if (p) hot(idx(p)); });
+  fig?.addEventListener('mouseleave', () => hot(-1));
+  pins.forEach((p) => { p.addEventListener('focus', () => hot(idx(p))); p.addEventListener('blur', () => hot(-1)); });
+  links.forEach((a) => {
+    a.addEventListener('mouseenter', () => hot(idx(a)));
+    a.addEventListener('focus', () => hot(idx(a)));
   });
+  document.querySelector('.mm-list')?.addEventListener('mouseleave', () => hot(-1));
 </script>
