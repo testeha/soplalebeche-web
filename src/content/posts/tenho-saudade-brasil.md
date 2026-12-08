@@ -28,10 +28,9 @@ comments:
 - author: Rocío Periago
   date: '2016-11-25'
   content: Viniendo de ti, todo un piropo!! muito obrigada!! :) beijos!!
-excerpt: '[embed]https://youtu.be/QaVYGvXAQcw[/embed]'
 ---
 
-[embed]https://youtu.be/QaVYGvXAQcw[/embed]
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/QaVYGvXAQcw" title="Vídeo de YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 100 fotos (y un video) que resumen un viaje por el nordeste brasileño...primera aproximación a un país enorme y exuberante.
 > “Pero ¿y dónde nos detendríamos?¿Dónde pondríamos fin al viaje?¿No surgirán cada vez nuevas tentaciones de ir más allá, de seguir avanzando?¿Y no sería muy presuntuoso el que se persuadiera a sí mismo a creer que durante un viaje de pocos meses hubiera llegado a conocer a fondo este país, que es todo un mundo, mundo del cual grandes partes aún no han sido exploradas ni por las expediciones más atrevidas? Viajar por Brasil significa todavía descubrir cada vez nuevas cosas, y hay que conformarse con que a nadie se le permita aquí verlo todo. Ser sentato significa saber resignarse a tiempo, y por eso dije para mí: ¡Basta por esta vez!”

@@ -49,7 +49,7 @@ En las dunas, la tranquilidad solo se rompe por las voces de la gente que forma 
 
 > **Clima desértico. Una noche fría, sin nubes y con un cielo lleno de estrellas, sin contaminación lumínica.**
 
-[audio mp3="http://soplalebeche.com/wp-content/uploads/2017/02/Música-bereber\_desierto-Merzouga-1.mp3"][/audio]
+<audio controls preload="none" src="/audio/2017/02/Musica-bereber_desierto-Merzouga.mp3"></audio>
  
 Creo que jamás he visto tantas estrellas, y curiosamente en esta zona, aunque es hemisferio norte, se puede ver la constelación de la Cruz del Sur, que siempre me ha parecido lejana y exótica. El desierto es té, música bereber, estrellas, arena y silencio. Dormir en una jaima en el saco con toda la ropa puesta y bajo 3 mantas, y a la mañana siguiente madrugar para ver amanecer, viendo el sol salir por las dunas, casi en la frontera con Argelia. Comienza un nuevo día.
 
