@@ -79,7 +79,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 
     <section class="intro" id="inicio-contenido">
       <h1 class="sr-only">Soplalebeche</h1>
-      <p class="serif">Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: crónicas de 2015 a 2021.</p>
+      <p class="serif">Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: <span class="oro">crónicas de 2015 a 2021.</span></p>
       <small>Un proyecto con comienzo y fin, escrito por Rocío Periago.</small>
     </section>
 
@@ -156,6 +156,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     .home .sec-h h2{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
     .home .sec-h a{font-size:15px}
     body:has(.home) footer{margin-top:0}
+    .home .intro p .oro{color:var(--gold)}
     .home .ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
     .home .ed a{text-decoration:none;display:block}
     .home .ed figure{margin:0;overflow:hidden;border-radius:4px}
