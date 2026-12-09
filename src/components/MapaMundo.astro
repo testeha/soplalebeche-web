@@ -60,7 +60,7 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
     <div class="mm-head">
       <div>
         {portada ? (
-          <h2 id="mm-titulo" class="font-voice mm-h">{mayus(enLetra(pines.length).replace('una', 'un'))} países, <em>{enLetra(numCronicas)} crónicas</em>.</h2>
+          <h2 id="mm-titulo" class="font-voice mm-h">{mayus(enLetra(pines.length).replace('una', 'un'))} países, {enLetra(numCronicas)} crónicas.</h2>
         ) : (
           <h1 id="mm-titulo" class="font-voice">Mapamundi</h1>
         )}
@@ -128,7 +128,6 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
   .mm-portada { padding-top: clamp(56px, 8vw, 112px); }
   .mm-portada .mm-head { margin-bottom: 24px; }
   .mm-h { font-size: clamp(36px, 5vw, 68px); font-weight: 300; line-height: 1.02; margin: 0 0 14px; max-width: 16ch; text-wrap: balance; color: #fff; }
-  .mm-h em { color: var(--sand); }
   .mm-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid #ffffff22; padding-top: 28px; }
   .mm-three h3 { font-style: italic; font-size: 26px; line-height: 1.1; margin: 0 0 8px; color: var(--sand); }
   .mm-three p { margin: 0; color: #b9c8d8; font-size: 15px; }
@@ -149,7 +148,7 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
   .mm-go .mm-arc { animation: mm-draw 1.6s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i) * .12s); }
   @keyframes mm-draw { to { stroke-dashoffset: 0; } }
   .mm-home circle { fill: var(--sand); }
-  .mm-home text { fill: #fff; font: 12px 'Inter', sans-serif; }
+  .mm-home text { fill: #fff; font: 12px 'Schibsted Grotesk', sans-serif; }
   .mm-pin { cursor: pointer; outline: none; }
   .mm-core { fill: #fff; stroke: var(--deep); stroke-width: 1.5; transition: r 1s cubic-bezier(.4, 0, .2, 1); }
   .mm-halo { fill: none; stroke: var(--sand); stroke-width: 1.2; opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1), r 1s cubic-bezier(.4, 0, .2, 1); }

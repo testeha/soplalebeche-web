@@ -56,7 +56,7 @@ const PRIMER_LOTE_CAT = 2;
 ---
 
 <Layout title="Historias" description={`${posts.length} crónicas de viaje, personas y lugares, publicadas desde 2015.`}>
-  <p class="text-xs font-bold uppercase tracking-wider text-arena-400 mb-3">Archivo</p>
+  <p class="text-sm font-semibold text-arena-400 mb-3">Archivo</p>
   <h1 class="font-voice text-4xl text-mediterraneo-800 mb-3">Historias</h1>
   <p class="text-slate-600 max-w-sm mb-4">{posts.length} crónicas de viaje, personas y lugares, publicadas desde 2015.</p>
   <div class="w-10 h-0.5 bg-arena-100 mb-8"></div>
@@ -92,7 +92,7 @@ const PRIMER_LOTE_CAT = 2;
                   )}
                   <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.4) 42%, rgba(0,0,0,0) 75%);"></div>
                   <div class="relative z-10 p-5">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-arena-100 mb-1.5">{post.data.categories[0]}</p>
+                    <p class="text-[13px] font-semibold text-arena-100 mb-1.5">{post.data.categories[0]}</p>
                     <h3 class="font-voice text-[1.4rem] font-medium text-white mb-1.5 leading-snug">{post.data.title}</h3>
                     <p class="text-xs text-white/80">{fecha(post.data.pubDate)}</p>
                   </div>
@@ -113,7 +113,7 @@ const PRIMER_LOTE_CAT = 2;
                   )}
                   <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.4) 42%, rgba(0,0,0,0) 75%);"></div>
                   <div class="relative z-10 p-6">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-arena-100 mb-2">{post.data.categories[0]}</p>
+                    <p class="text-[13px] font-semibold text-arena-100 mb-2">{post.data.categories[0]}</p>
                     <h3 class={`font-voice font-medium text-white mb-2 leading-snug ${idx === 0 ? 'text-[1.9rem]' : 'text-[1.4rem]'}`}>{post.data.title}</h3>
                     <p class="text-xs text-white/80">{fecha(post.data.pubDate)}</p>
                   </div>
@@ -150,7 +150,7 @@ const PRIMER_LOTE_CAT = 2;
                   )}
                   <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.4) 42%, rgba(0,0,0,0) 75%);"></div>
                   <div class="relative z-10 p-5">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-arena-100 mb-1.5">{post.data.categories[0]}</p>
+                    <p class="text-[13px] font-semibold text-arena-100 mb-1.5">{post.data.categories[0]}</p>
                     <h3 class="font-voice text-[1.4rem] font-medium text-white mb-1.5 leading-snug">{post.data.title}</h3>
                     <p class="text-xs text-white/80">{fecha(post.data.pubDate)}</p>
                   </div>
@@ -174,7 +174,7 @@ const PRIMER_LOTE_CAT = 2;
 
   <style>
     .tab-btn {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
       font-size: 13px;
       font-weight: 600;
       color: var(--color-slate-600);

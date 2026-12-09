@@ -42,7 +42,7 @@ const catColors: Record<string, string> = {
 <Layout title={`#${tagName}`} description={`Crónicas etiquetadas con ${tagName}`} noindex={true}>
   <section class="mb-14">
     <a href="/historias/" class="text-sm font-semibold text-mediterraneo-600 mb-4 inline-block">← Ver todas las historias</a>
-    <p class="text-xs font-bold uppercase tracking-wider text-arena-400 mb-3">Etiqueta</p>
+    <p class="text-sm font-semibold text-arena-400 mb-3">Etiqueta</p>
     <h1 class="font-voice text-4xl text-mediterraneo-800 mb-3">#{tagName}</h1>
     <p class="text-slate-600 max-w-xl">
       {posts.length} {posts.length === 1 ? 'crónica' : 'crónicas'} con esta etiqueta.
@@ -63,7 +63,7 @@ const catColors: Record<string, string> = {
           <div class={`aspect-[4/3] bg-gradient-to-br ${catColors[post.data.categories[0]] || 'from-mediterraneo-600 to-mediterraneo-200'}`}></div>
         )}
         <div class="p-5">
-          <p class="text-[10.5px] font-bold uppercase tracking-wide text-mediterraneo-600 mb-2">
+          <p class="text-[13px] font-semibold text-mediterraneo-600 mb-2">
             {post.data.categories.join(' · ')}
           </p>
           <h2 class="font-voice text-lg mb-2 leading-snug">{post.data.title}</h2>

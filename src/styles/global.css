@@ -11,7 +11,7 @@ body {
 
 @theme {
   --font-voice: "Newsreader", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Schibsted Grotesk", sans-serif;
 
   --color-mediterraneo-50: #E6F1FB;
   --color-mediterraneo-100: #B5D4F4;
@@ -97,7 +97,7 @@ body {
   top: 28px;
   left: 32px;
   color: #fff;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Schibsted Grotesk', sans-serif;
   font-size: 13px;
   letter-spacing: 0.04em;
   opacity: 0.85;
@@ -200,7 +200,7 @@ body {
 }
 .cookie-banner.visible{ display:flex; }
 .cookie-banner-text{
-  font-family:'Inter', sans-serif;
+  font-family:'Schibsted Grotesk', sans-serif;
   font-size:13px;
   line-height:1.6;
   color:var(--color-mediterraneo-100);
@@ -219,7 +219,7 @@ body {
   justify-content:flex-end;
 }
 .cookie-btn{
-  font-family:'Inter', sans-serif;
+  font-family:'Schibsted Grotesk', sans-serif;
   font-size:13px;
   font-weight:600;
   padding:9px 18px;
@@ -323,7 +323,7 @@ body {
 }
 .link-oro{ color:var(--gold); font-weight:500; text-decoration:none; transition:color .8s var(--calm); }
 .link-oro:hover{ color:var(--ink); }
-body{ font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; overflow-x:clip; }
+body{ font-family:'Schibsted Grotesk',system-ui,sans-serif; font-size:16px; line-height:1.6; overflow-x:clip; }
 .serif{ font-family:'Newsreader',Georgia,serif; }
 .wrap{ max-width:1240px; margin-inline:auto; padding-inline:max(5vw,16px); }
 
