@@ -24,7 +24,7 @@ excerpt: A veces para viajar a países y culturas lejanas no hace falta irse muy
 A veces para viajar a países y culturas lejanas no hace falta irse muy lejos. Un sitio cómodo, luz y tranquilidad bastan para disfrutar. Hay quien le gusta viajar, salir, vivirlo en primera persona… pero también hay quienes por diferentes razones no pueden o no quieren hacerlo. **Los relatos y crónicas de viajes son los que nos permiten viajar sin necesidad de movernos de casa, trasladándonos a esos lugares o momentos donde te gustaría estar.**
 > Para hacer un cuaderno de viaje no se necesita mucho. Ni siquiera necesitas saber dibujar. Bastan una cámara de fotos, unas acuarelas, un lápiz y un cuaderno o un simple bolígrafo… lo imprescindible es imaginación, creatividad y ganas de dejar constancia de ese momento.
 
-El recuerdo surge en nuestra cabeza cuando vemos esas páginas pintarrajeadas con anotaciones, personas y teléfonos, tarjetas y etiquetas de cerveza, nombres en otros idiomas... [los cuadernos de viaje](/historias/cuadernos-viaje) son **pequeños guiños para evitar el olvido, herramientas de trabajo para intentar compartir el momento vivido y luego poder contarlo.**
+El recuerdo surge en nuestra cabeza cuando vemos esas páginas pintarrajeadas con anotaciones, personas y teléfonos, tarjetas y etiquetas de cerveza, nombres en otros idiomas... [los cuadernos de viaje](/historias/cuadernos-viaje/) son **pequeños guiños para evitar el olvido, herramientas de trabajo para intentar compartir el momento vivido y luego poder contarlo.**
 
 Estos son algunos libros donde recurro a sumergirme cuando quiero inspiración, o simplemente disfrutar.
 

@@ -49,7 +49,7 @@ Son una serie de películas que realizó UNICEF dentro de una serie llamada “E
 
 ### **[EL TREN DE LAS MOSCAS](https://www.youtube.com/watch?v=qQLFJGp9AMo). Fernando López Castillo y Nueves Prieto, España, 2010**
 
-Cuenta la historia de **[Las Patronas](/historias/patronas-esperanza-frontera)**, mujeres que día tras día consagran su vida a alimentar a los migrantes que atraviesan Mexico a bordo de la Bestia, un tren de mercancías camino de Estados Unidos. Tuve la suerte de estar con Norma, la coordinadora de Las Patronas y cuento la historia **[aquí](/historias/patronas-esperanza-frontera)**.
+Cuenta la historia de **[Las Patronas](/historias/patronas-esperanza-frontera/)**, mujeres que día tras día consagran su vida a alimentar a los migrantes que atraviesan Mexico a bordo de la Bestia, un tren de mercancías camino de Estados Unidos. Tuve la suerte de estar con Norma, la coordinadora de Las Patronas y cuento la historia **[aquí](/historias/patronas-esperanza-frontera/)**.
 
 <div class="gallery-grid">
 

@@ -348,6 +348,7 @@ body{ font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; o
   html .bg-mediterraneo-50, html .bg-arena-50{ background-color:#ffffff0d; }
   html .article-body blockquote{ background:#ffffff0d; }
   html .article-body blockquote::before{ color:var(--sand); }
+  html img[src*="cavafy_soplalebeche"]{ filter:invert(1); }
   html main a.bg-white, html main select.bg-white{ background-color:#16202b; }
   html [class*="border-mediterraneo-800/"]{ border-color:var(--line); }
   /* logo sobre fondo oscuro */

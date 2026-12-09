@@ -15,9 +15,8 @@ tags:
 - San Isidro
 - tradiciones
 featuredImage: /images/uploads/2016/07/20160701_portada.webp
-seoTitle: Los castizos, guardianes de las tradiciones de Madrid - Rocío Periago
-seoDescription: Soplalebeche, un blog de viajes y buenas historias con nombre de viento
-  del sur
+seoTitle: 'Castizos de Madrid: chulapos y chulapas que guardan las tradiciones'
+seoDescription: 'Chotis, parpusa y clavel: los castizos que visten de chulapo en San Isidro y en cada fiesta popular de Madrid para que las tradiciones no se pierdan.'
 comments:
 - author: Agrupación de Madrileños y Amigos Los Castizos
   date: '2016-08-18'
@@ -30,14 +29,14 @@ excerpt: No hay fiesta popular en Madrid que se precie que no estén ellos, vest
 ---
 
 No hay fiesta popular en Madrid que se precie que no estén ellos, vestidos con su traje de chulapo, su parpusa y clavel, bailando un chotis sobre un ladrillo o luciendo galas goyescas.
-> **Más allá de [la Gran Vía](/historias/gran-via-de-madrid) o la Puerta del Sol, los castizos representan una de las imágenes más representativas de Madrid, y ponen todo su empeño en mantener esas costumbres y tradiciones que rescatan del olvido.**
+> **Más allá de [la Gran Vía](/historias/gran-via-de-madrid/) o la Puerta del Sol, los castizos representan una de las imágenes más representativas de Madrid, y ponen todo su empeño en mantener esas costumbres y tradiciones que rescatan del olvido.**
 
 **[“Los castizos”](http://www.loscastizos.es/)** son una de las asociaciones que hay en Madrid con ese objetivo, en el que llevan más de 30 años trabajando.  A comienzos del siglo XX cada barrio o distrito de la villa tenía sus fiestas, sus verbenas…pero con la Guerra Civil todo eso terminó. Después, durante la dictadura franquista surgieron muchas trabas para su celebración, y no fue hasta la llegada de la democracia, con Tierno Galván como alcalde de la ciudad que no se recupera esa tradición realmente, relanzando las fiestas castizas. Cuenta Jose Luis Campos, presidente de la asociación, que ellos nacieron en el año 1984 gracias al impulso del Ayuntamiento de esa época.
 Conforme hablamos, me va desgranando el **calendario anual de fiestas y celebraciones** de la capital. Empezando por San Blas en febrero, las fiestas del Dos de Mayo, San Isidro, los Mayos, San Cayetano, San Lorenzo y la Virgen de la Paloma en mayo, San Antonio en Junio….así hasta la Almudena en el mes de noviembre, todos los meses tienen alguna festividad que celebrar. Mientras hace el repaso anual, Jose Luis me va mostrando una pared llena de fotografías donde se puede ver a la asociación en diferentes eventos, hasta la foto de una “boda castiza” o las diferentes niñas que han hecho de [mayas](https://www.danielochoadeolza.com/SERIES/LA%20MAYA/) en los últimos 20 años.
 
 <div class="gallery-grid">
 
-![](/images/uploads/2016/07/20160701-8.webp) ![](/images/uploads/2016/07/20160701-6.webp) ![](/images/uploads/2016/07/20160701-5.webp) ![](/images/uploads/2016/07/20160701-4.webp) ![](/images/uploads/2016/07/20160701-3.webp) ![](/images/uploads/2016/07/20160701-2.webp) ![](/images/uploads/2016/07/20160701-1.webp)
+![Mujer castiza sonriente con pañuelo blanco de chulapa](/images/uploads/2016/07/20160701-8.webp) ![Chulapas de espaldas con mantones de Manila y pañuelos blancos en una calle de Madrid](/images/uploads/2016/07/20160701-6.webp) ![Agrupación de castizos con su estandarte ante el Palacio Real de Madrid](/images/uploads/2016/07/20160701-5.webp) ![Pareja de castizos, él con gorra y chaleco y ella de chulapa verde, en Madrid](/images/uploads/2016/07/20160701-4.webp) ![Castizos vestidos de goyescos actúan sobre un escenario](/images/uploads/2016/07/20160701-3.webp) ![Grupo de chulapas y un chulapo en un parque con la catedral de la Almudena al fondo](/images/uploads/2016/07/20160701-2.webp) ![Mujer y hombre con trajes goyescos de época en una fiesta de Madrid](/images/uploads/2016/07/20160701-1.webp)
 
 </div>
 
@@ -56,6 +55,6 @@ Antonio muestra orgulloso las fotos en que sale bailando un chotis con su mujer,
 
 <div class="gallery-grid">
 
-![](/images/uploads/2016/07/20160701-7.webp)
+![Estandarte de la Agrupación de Madrileños y Amigos en un desfile castizo](/images/uploads/2016/07/20160701-7.webp)
 
 </div>

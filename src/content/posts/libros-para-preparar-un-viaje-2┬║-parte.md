@@ -9,6 +9,6 @@ excerpt: Colombia. Colombia es un país enorme, pero la que yo conocí fue Barra
   Cartagena y el Tayrona, es decir, toda la zona del Caribe.
 ---
 
-> **Colombia.** Colombia es un país enorme, pero la que yo conocí fue [Barranquilla, Cartagena y el Tayrona](/historias/colombia), es decir, toda la zona del Caribe.
+> **Colombia.** Colombia es un país enorme, pero la que yo conocí fue [Barranquilla, Cartagena y el Tayrona](/historias/colombia/), es decir, toda la zona del Caribe.
 
 - Hablar de literatura en Colombia es citar al realismo mágico del maestro Gabo. Por nombrar alguna de las obras de **García Márquez**, hace poco me volví a leer ***Cien años de Soledad***, pero lo recomendable es perderse y disfrutar con todas sus crónicas, novelas, cuentos y artículos periodísticos.

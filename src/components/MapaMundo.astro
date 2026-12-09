@@ -86,7 +86,7 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
             <text x={madrid[0] - 8} y={madrid[1] - 8} text-anchor="end">Madrid</text>
           </g>
           {pines.map((p, i) => (
-            <a href={`/historias/${p.post!.data.slug}`} class="mm-pin" data-i={i} aria-label={`${lugar(p)}: ${p.post!.data.title}`}>
+            <a href={`/historias/${p.post!.data.slug}/`} class="mm-pin" data-i={i} aria-label={`${lugar(p)}: ${p.post!.data.title}`}>
               <circle class="mm-halo" cx={p.pos![0]} cy={p.pos![1]} r="5" />
               <circle class="mm-core" cx={p.pos![0]} cy={p.pos![1]} r="4" />
               <circle cx={p.pos![0]} cy={p.pos![1]} r="12" fill="transparent" />
@@ -105,7 +105,7 @@ const lugar = (p: (typeof pines)[number]) => (p.ciudad ? `${p.nombre} · ${p.ciu
     <ul class="mm-list">
       {pines.map((p, i) => (
         <li>
-          <a href={`/historias/${p.post!.data.slug}`} data-i={i}>
+          <a href={`/historias/${p.post!.data.slug}/`} data-i={i}>
             <small>{lugar(p)}</small>
             <span>{p.post!.data.title}</span>
           </a>

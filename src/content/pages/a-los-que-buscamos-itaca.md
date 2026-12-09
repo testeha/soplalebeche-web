@@ -84,7 +84,7 @@ Así sabio como te hiciste, con tanta experiencia,
 
 comprenderás ya qué significan las Ítacas.
 
-[![](http://localhost/soplalebeche/wp-content/uploads/2017/10/cavafy_soplalebeche.png)](http://localhost/soplalebeche/wp-content/uploads/2017/10/cavafy_soplalebeche.png)
+![Firma de Constantino Cavafis](/images/uploads/2017/10/cavafy_soplalebeche.webp)
 
 **Constantino Cavafis**
 

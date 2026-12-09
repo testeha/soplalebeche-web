@@ -8,7 +8,7 @@ Estos son los lugares que he visitado en mis viajes. En algunos he estado vivien
 
 Algunos los he recorrido en tren o he llegado a ellos en barco. A otros en avión después de interminables horas saltando de aeropuerto en aeropuerto como en el Juego de la Oca. En todos he intentado estar con los ojos abiertos empapándome de todo lo que veía.
 
-¿Quieres saber más sobre alguno de estos destinos? De muchos de ellos puedes encontrar mi experiencia, información o pequeñas historias en el **[blog](/historias)**. Si quieres alguna cosa más concreta también puedes **[escribirme](/contacto)**, estaré encantada de compartir mi experiencia contigo.
+¿Quieres saber más sobre alguno de estos destinos? De muchos de ellos puedes encontrar mi experiencia, información o pequeñas historias en el **[blog](/historias/)**. Si quieres alguna cosa más concreta también puedes **[escribirme](/contacto/)**, estaré encantada de compartir mi experiencia contigo.
 
 Una vez me encontré con una definición de Javier Reverte que decía más o menos que cuando vas a viajar, viajas tres veces. La primera cuando planificas tu viaje desde casa: destinos, posibles rutas, lugares que quisieras conocer…
 

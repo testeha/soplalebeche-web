@@ -14,9 +14,8 @@ tags:
 - Granada
 - Taracea
 featuredImage: /images/uploads/2017/11/Taracea-.webp
-seoTitle: La pérdida de los oficios. La taracea granaína - Rocío Periago
-seoDescription: José Morillo es uno de los pocos maestros de esta artesanía característica
-  de Granada, posiblemente influenciada por los siglos de dominio musulmán
+seoTitle: 'Taracea granadina: José Morillo, uno de los últimos maestros'
+seoDescription: 'Visité el taller de José Morillo en Granada, uno de los pocos artesanos que mantienen viva la taracea, un oficio de raíz andalusí que se está perdiendo.'
 comments:
 - author: La gran escapada
   date: '2017-11-22'
@@ -72,6 +71,6 @@ Es mucho más frecuente muchas compras de poca cantidad, que una compra de produ
 
 <div class="gallery-grid">
 
-![](/images/uploads/2017/11/Taracea-_1.webp) ![](/images/uploads/2017/11/Taracea-_2.webp) ![](/images/uploads/2017/11/Taracea-_6.webp) ![](/images/uploads/2017/11/Taracea-_7.webp) ![](/images/uploads/2017/11/Taracea-_4.webp)
+![José Morillo, maestro de taracea granadina, en su taller rodeado de cajas taraceadas](/images/uploads/2017/11/Taracea-_1.webp) ![Manos de José Morillo encajando la taracea en una caja hexagonal](/images/uploads/2017/11/Taracea-_2.webp) ![Dedos que sostienen una varilla de taracea y una pieza diminuta recién cortada](/images/uploads/2017/11/Taracea-_6.webp) ![Caja de taracea granadina sobre láminas de madera teñidas de colores](/images/uploads/2017/11/Taracea-_7.webp) ![José Morillo explica su oficio a dos visitantes en su tienda de Granada](/images/uploads/2017/11/Taracea-_4.webp)
 
 </div>

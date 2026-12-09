@@ -26,8 +26,11 @@ const tieneFoto = !!post.data.featuredImage;
 
 // SEO real: usamos seoTitle/seoDescription (migrados de Yoast) cuando existen,
 // y solo si el post no lo tiene relleno caemos al título/extracto normales.
-const seoTitle = post.data.seoTitle || post.data.title;
-const seoDescription = post.data.seoDescription || post.data.excerpt;
+// Yoast añadía « - Rocío Periago» al título; el layout ya añade « · Soplalebeche».
+const seoTitle = (post.data.seoTitle || post.data.title).replace(/\s+[-–|]\s+Roc[ií]o Periago\s*$/, '');
+// Algunas crónicas heredaron de Yoast la descripción genérica del blog: ahí usamos el extracto real.
+const descGenerica = /^Soplalebeche, un blog de viajes/i.test(post.data.seoDescription ?? '');
+const seoDescription = (!descGenerica && post.data.seoDescription) || post.data.excerpt || post.data.seoDescription;
 
 const catColors: Record<string, string> = {
   'Viajes': 'from-mediterraneo-600 to-mediterraneo-200',
@@ -92,7 +95,7 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
             {post.data.categories.map((cat: string, i: number) => (
               <>
                 {i > 0 && <span> · </span>}
-                <a href={`/historias/categoria/${slugify(cat)}`}>{cat}</a>
+                <a href={`/historias/categoria/${slugify(cat)}/`}>{cat}</a>
               </>
             ))}
           </p>
@@ -106,7 +109,7 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
           {post.data.categories.map((cat: string, i: number) => (
             <>
               {i > 0 && <span> · </span>}
-              <a href={`/historias/categoria/${slugify(cat)}`}>{cat}</a>
+              <a href={`/historias/categoria/${slugify(cat)}/`}>{cat}</a>
             </>
           ))}
         </p>
@@ -132,7 +135,7 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
           {post.data.tags.map((tag: string, i: number) => (
             <>
               {i > 0 && ' · '}
-              <a href={`/historias/etiqueta/${slugify(tag)}`}>#{tag}</a>
+              <a href={`/historias/etiqueta/${slugify(tag)}/`}>#{tag}</a>
             </>
           ))}
         </p>
@@ -156,7 +159,7 @@ const fechaFormateada = new Date(post.data.pubDate).toLocaleDateString('es-ES', 
         <div class="rel">
           <h2 class="serif">Artículos relacionados</h2>
           {relatedPosts.map((rp) => (
-            <a href={`/historias/${rp.data.slug}`}>
+            <a href={`/historias/${rp.data.slug}/`}>
               <p class="kick">{rp.data.categories[0]}</p>
               <h3 class="serif">{rp.data.title}</h3>
             </a>

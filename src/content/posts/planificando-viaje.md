@@ -31,4 +31,4 @@ excerpt: La mayoría de  nosotros lleva enquistado, desde siempre, un viaje, que
 
 (Del libro Amor América, Maruja Torres)
 
-[Próximo destino Brasil](/mapamundi)
+[Próximo destino Brasil](/mapamundi/)

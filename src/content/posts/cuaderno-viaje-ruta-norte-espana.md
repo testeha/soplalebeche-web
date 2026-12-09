@@ -24,4 +24,4 @@ Cuaderno de viaje de una ruta en coche por el norte de España (Castilla y León
 
 Edición del video y cuaderno, Rocío Periago.
 
-[Aquí puedes ver más Cuadernos de Viaje](/historias/categoria/cuadernos-de-viaje)
+[Aquí puedes ver más Cuadernos de Viaje](/historias/categoria/cuadernos-de-viaje/)

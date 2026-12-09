@@ -62,7 +62,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
                 <p class="eyb">Del archivo · {s.zone}</p>
                 <h2 class="serif">{s.post!.data.title}</h2>
                 <p class="meta">{s.post!.data.author} · {fecha(s.post!.data.pubDate)}</p>
-                <a class="btn" href={`/historias/${s.post!.data.slug}`} tabindex={i === 0 ? undefined : -1}>Leer crónica →</a>
+                <a class="btn" href={`/historias/${s.post!.data.slug}/`} tabindex={i === 0 ? undefined : -1}>Leer crónica →</a>
               </div>
             ))}
           </div>
@@ -84,10 +84,10 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     </section>
 
     <section id="cronicas">
-      <div class="sec-h"><h2 class="serif">Últimas crónicas</h2><a class="link-oro" href="/historias">Todas las historias →</a></div>
+      <div class="sec-h"><h2 class="serif">Últimas crónicas</h2><a class="link-oro" href="/historias/">Todas las historias →</a></div>
       <div class="ed">
         {recent[0] && (
-          <a class="big" href={`/historias/${recent[0].data.slug}`}>
+          <a class="big" href={`/historias/${recent[0].data.slug}/`}>
             {recent[0].data.featuredImage && <figure><img src={recent[0].data.featuredImage} alt={recent[0].data.title} loading="lazy" /></figure>}
             <p class="kick">{fecha(recent[0].data.pubDate)}</p>
             <h3 class="serif">{recent[0].data.title}</h3>
@@ -96,7 +96,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
         )}
         <div class="side">
           {recent.slice(1, 3).map((post) => (
-            <a href={`/historias/${post.data.slug}`}>
+            <a href={`/historias/${post.data.slug}/`}>
               {post.data.featuredImage && <figure><img src={post.data.featuredImage} alt={post.data.title} loading="lazy" /></figure>}
               <p class="kick">{fecha(post.data.pubDate)}</p>
               <h3 class="serif">{post.data.title}</h3>
@@ -110,7 +110,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
       <div class="sec-h"><h2 class="serif">Explora por tema</h2><a class="link-oro" href="#mapa">O por lugar, en el mapa →</a></div>
       <div class="idx">
         {categories.map(([cat, count]) => (
-          <a href={`/historias/categoria/${slugify(cat)}`} data-img={categoryImages[cat] || ''}>
+          <a href={`/historias/categoria/${slugify(cat)}/`} data-img={categoryImages[cat] || ''}>
             <span class="serif">{cat}</span>
             <small>{count} {count === 1 ? 'historia' : 'historias'}</small>
           </a>

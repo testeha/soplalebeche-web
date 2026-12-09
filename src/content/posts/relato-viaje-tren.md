@@ -21,7 +21,7 @@ excerpt: Estoy sentada en mi asiento. Los kilómetros interminables de La Mancha
 
 Estoy sentada en mi asiento. Los kilómetros interminables de La Mancha se suceden en una tierra donde no hay montañas. Solo una llanura de campos de cereal, alguna casa, árboles, más campos de cereal, nubes. Y un horizonte que parece no tener fin.
 
-[Me gusta el viajar en tren](/historias/coimbra-portugal). Olvidarme de todo y dedicarme a mirar por la ventanilla, ver cómo el paisaje cambia y las estaciones se perciben en el color de la tierra y los campos de cultivo.
+[Me gusta el viajar en tren](/historias/coimbra-portugal/). Olvidarme de todo y dedicarme a mirar por la ventanilla, ver cómo el paisaje cambia y las estaciones se perciben en el color de la tierra y los campos de cultivo.
 
 Salvo por el traqueteo, el vagón está silencioso. No está lleno, somos una docena de personas, un poco menos de la mitad. Viajeros por placer o por negocios, ahora compañeros de un compartimento con paredes de cristal y cortinas verdes. Muchos duermen, con la cabeza recostada o caída sobre el pecho. Una señora lee los mensajes del móvil y otra hace crucigramas en un arrugado cuadernito. Una chica joven con piercings y el pelo muy largo ve una serie en el ordenador. Hay batallas y dragones, me parece intuir que es “Juego de Tronos”.
 

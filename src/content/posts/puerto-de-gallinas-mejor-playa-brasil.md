@@ -29,11 +29,11 @@ excerpt: “Porto Galinhas (Puerto de Gallinas) ha sido considerada la mejor pl
   Brasil”, “Es como la Ibiza brasileña, ¡una pasada!”, “Tienes que visitarla, es…
 ---
 
-“*Porto Galinhas (*Puerto de Gallinas*) ha sido considerada la mejor playa de Brasil*”, “*Es como la Ibiza brasileña, ¡una pasada!*”, “*Tienes que visitarla, es impresionante*”… Estos y otros comentarios similares es lo que dicen las guías turísticas y la gente cuando se le pregunta por alguna playa que esté bien por la zona del [nordeste brasileño](/historias/joao-pessoa-ciudad-donde-nace-sol).
+“*Porto Galinhas (*Puerto de Gallinas*) ha sido considerada la mejor playa de Brasil*”, “*Es como la Ibiza brasileña, ¡una pasada!*”, “*Tienes que visitarla, es impresionante*”… Estos y otros comentarios similares es lo que dicen las guías turísticas y la gente cuando se le pregunta por alguna playa que esté bien por la zona del [nordeste brasileño](/historias/joao-pessoa-ciudad-donde-nace-sol/).
 
 La realidad es que ni mejor playa de Brasil, ni Ibiza ni nada similar. Puerto Gallinas es un centro comercial. Al pie del mar, en un paraje natural precioso, se encuentra un templo del consumo sin complejos.
 
-Su nombre proviene de que cuando se abolió la esclavitud en Brasil, aún seguía existiendo de manera ilegal el tráfico de esclavos, y para avisar de que llegaban al puerto barcos “negreros”, decían que venían llenos de “gallinas”. Actualmente, es imposible imaginarse esa realidad entre las oleadas de turistas que se bañan en sus aguas, aunque no hace tantos años de eso. Localizada a unos 50 km al sur de [Recife](/historias/recife-ciudad-contrastes), Porto Galinhas es hoy en día uno de los mayores [puntos turísticos del nordeste brasileiro](/historias/joao-pessoa-ciudad-donde-nace-sol).
+Su nombre proviene de que cuando se abolió la esclavitud en Brasil, aún seguía existiendo de manera ilegal el tráfico de esclavos, y para avisar de que llegaban al puerto barcos “negreros”, decían que venían llenos de “gallinas”. Actualmente, es imposible imaginarse esa realidad entre las oleadas de turistas que se bañan en sus aguas, aunque no hace tantos años de eso. Localizada a unos 50 km al sur de [Recife](/historias/recife-ciudad-contrastes/), Porto Galinhas es hoy en día uno de los mayores [puntos turísticos del nordeste brasileiro](/historias/joao-pessoa-ciudad-donde-nace-sol/).
 
 > **Conocida por unas piscinas naturales que se forman entre los arrecifes de coral al bajar la marea, sus aguas transparentes atraen a personas de todo el mundo a bañarse y bucear en ellas.**
 

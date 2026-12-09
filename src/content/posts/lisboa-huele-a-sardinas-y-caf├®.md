@@ -13,7 +13,7 @@ Esta mañana las calles están vacías, demasiado tranquilas para la hora que es
 
 Había llegado apenas 24 horas antes y me había encontrado una ciudad en plena ebullición. Calles, plazas, avenidas… todo el centro estaba inundado por cientos, miles de personas. Familias comiendo en los *arraiais* junto a enormes barbacoas humeantes, grupos de jóvenes bebiendo sentados en los portales, otros bailando al ritmo de canciones portuguesas de sonido melancólico, y sardinas, muchas sardinas. Durante estos días podían llegar a cocinar millones de estos peces, me contaba João, uno de los chicos que despachaba una barbacoa en Mouraria.
 
-[La víspera de Santo Antonio en Lisboa](/historias/santo-antonio-fiestas-lisboa) es una fiesta en la calle, con guirnaldas de colores en las plazas y personas de todas las edades celebrando en honor al santo, con el humo y el característico olor a sardinas asadas por todo el centro de la ciudad, desde Chiado hasta Arroios.
+[La víspera de Santo Antonio en Lisboa](/historias/santo-antonio-fiestas-lisboa/) es una fiesta en la calle, con guirnaldas de colores en las plazas y personas de todas las edades celebrando en honor al santo, con el humo y el característico olor a sardinas asadas por todo el centro de la ciudad, desde Chiado hasta Arroios.
 
 Recuerdo haber bailado y reído hasta bien tarde, primero en el *arraiais* de Graça y luego en los puestos que había por toda la zona, comiendo *caracois, sardinhas com pão y vinho verde*, para después perdernos por las callejuelas alrededor del castillo y acabar charlando con João y sus amigos de madrugada mientras esperábamos para probar una morcilla portuguesa.
 

@@ -17,9 +17,8 @@ tags:
 - Sicilia
 - Villa San Giovanni
 featuredImage: /images/uploads/2016/07/20100416_portada.webp
-seoTitle: Erasmus en Reggio Calabria, hay vida en el sur de Italia
-seoDescription: Reggio Calabria es una ciudad del sur de Italia. Localizada en la
-  región de Calabria, es conocida por su embutido, por sus playas y por el Aspromonte
+seoTitle: 'Reggio Calabria: qué ver en el sur de Italia, de Scilla al estrecho'
+seoDescription: 'Viví en Reggio Calabria de Erasmus: la ciudad frente a Sicilia, el pueblo pesquero de Scilla, el Aspromonte y la cocina calabresa.'
 excerpt: Millones de personas viajan a Italia cada año, pero ¿quién visita Reggio
   Calabria? ¿por qué ir hasta allí? La región de Calabria es uno de los rincones…
 ---
@@ -35,25 +34,25 @@ La ciudad en sí carece de monumentos o grandes cosas que ver o visitar, aparte 
 
 La ciudad recibe afluencia de visitantes principalmente por su situación estratégica, justo enfrente de Sicilia y muy cerca de las islas Eólicas. Desde **Villa San Giovanni** (un pueblo a 5 km) se cruza el **estrecho de Messina**, para ir a Sicilia (*traggeto* en ferry). Porque si, en esta parte de Italia, que parece estancada en el tiempo, hay un tren que se mete dentro de un barco para conectar Sicilia con la península. Los dientes del tren  se van enganchando a las vías, que replican dentro de la panza del barco, entre coches y camiones, las vías metálicas que hay en tierra. Es un espectáculo ver al tren entrar y salir del ferry, uniendo dos de las regiones más olvidadas de toda Italia.
 
-Calabria, Sicilia y Catania siempre han sido regiones empobrecidas y muchos de sus habitantes emigraron a las regiones del norte, más industriales y ricas. Pero las raíces se mantienen, y en verano, son muchos quienes bajan de las ciudades del norte de Italia para pasar allí las vacaciones estivales viendo a la familia. Otro destino en el Mediterráneo italiano, igualmente hermoso, y que también tiene esa característica de insularidad es [Cerdeña, con sus playas de arena blanca y sus montañas y pueblos del interior.](/historias/marceddi-pueblo-donde-peces-vuelan)
+Calabria, Sicilia y Catania siempre han sido regiones empobrecidas y muchos de sus habitantes emigraron a las regiones del norte, más industriales y ricas. Pero las raíces se mantienen, y en verano, son muchos quienes bajan de las ciudades del norte de Italia para pasar allí las vacaciones estivales viendo a la familia. Otro destino en el Mediterráneo italiano, igualmente hermoso, y que también tiene esa característica de insularidad es [Cerdeña, con sus playas de arena blanca y sus montañas y pueblos del interior.](/historias/marceddi-pueblo-donde-peces-vuelan/)
 > 
 <div class="gallery-grid">
 
-![](/images/uploads/2010/04/20100416-1.webp) ![](/images/uploads/2010/04/20100416-2.webp) ![](/images/uploads/2010/04/20100416-3.webp) ![](/images/uploads/2010/04/20100416-4.webp) ![](/images/uploads/2010/04/20100416-5.webp) ![](/images/uploads/2010/04/20100416-7.webp)
+![Casas de pescadores de Chianalea, en Scilla, sobre el mar](/images/uploads/2010/04/20100416-1.webp) ![Barca en el mar entre dos casas de Chianalea, Scilla](/images/uploads/2010/04/20100416-2.webp) ![Pueblo de piedra al pie de una gran roca en el interior de Calabria](/images/uploads/2010/04/20100416-3.webp) ![Vista de Reggio Calabria desde una terraza con el estrecho de Messina y Sicilia al fondo](/images/uploads/2010/04/20100416-4.webp) ![Edificios de Reggio Calabria y un crucero en el estrecho de Messina](/images/uploads/2010/04/20100416-5.webp) ![Atardecer sobre el estrecho de Messina con un velero](/images/uploads/2010/04/20100416-7.webp)
 
 </div>
 
 La ciudad de Reggio se extiende a lo largo de la costa. Se va uniendo con pequeños pueblos de la zona, Catona, Santa Caterina, Villa.. que pasan a ser pequeñas diputaciones o barrios alejados. La parte de la ciudad que se extiende hacia el interior está construida sobre pequeñas colinas, todo en pendiente. Hay innumerables cuestas en el centro de la ciudad. Por lo tanto, nada recomendable si se tiene algún problema de movilidad. Además, cuando llueve, por estas cuestas baja todo tipo de desechos, barro o ramas taponando los desagües y levantando el asfalto de las calles.
 > **Aún así, la vida en Reggio es amena y puede ser entretenida. El nivel de vida es muy barato comparado con el resto de Italia. Se parece más bien al de una ciudad mediana de España.**
 
-Mi experiencia viviendo y estudiando en esta ciudad durante los años 2008 y 2009 fue como estudiante Erasmus. Fue durante ese año que [comencé a hacer mis Cuadernos de Viaje](/historias/cuaderno-viajes-2009-2012), porque gracias a vivir allí pude viajar y conocer muchas ciudades italianas y europeas. Recomendaría elegir como destino Erasmus Reggio Calabria por dos motivos principales:
+Mi experiencia viviendo y estudiando en esta ciudad durante los años 2008 y 2009 fue como estudiante Erasmus. Fue durante ese año que [comencé a hacer mis Cuadernos de Viaje](/historias/cuaderno-viajes-2009-2012/), porque gracias a vivir allí pude viajar y conocer muchas ciudades italianas y europeas. Recomendaría elegir como destino Erasmus Reggio Calabria por dos motivos principales:
 
 - El nivel de vida es muy barato comparado con el resto de Italia. Esto permite el poder vivir más holgadamente con la beca, y sobre todo, viajar. Con el tren, lentamente, pero se puede llegar a cualquier punto de Italia.
 - Es una ciudad al lado del mar. Esto es un punto irrefutable, sobre todo cuando comienza el buen tiempo.
 
 Para salir, hay algunos cafés en el Corso y pequeños bares donde comer y beber algo por la zona del centro, y en la temporada de verano colocan los *Lidos*, como chiringuitos de música junto a la playa. También están los cafés del *lungomare* y varias heladerías, donde hacen los mejores helados que uno pueda imaginar, y que para gran alegría descubrí que están abiertas durante todo el año.
 
-Hay afluencia de jóvenes extranjeros, tanto por las empresas y entidades que realizan prácticas europeas (las Becas Leonardo) como por la *Universitá per stranieri* que ofrece cursos de idiomas todo el año. También es una zona con mucha población migrante que trabaja en el sector primario. No es [Grecia](/historias/isla-tinos-grecia) ni [Turquía](/historias/balat-barrio-judio-ortodoxo-estambul), pero esa esencia mediterránea flota en todas partes: Desde la forma de ser de la gente, a la cultura e historia de cada piedra de este lugar.
+Hay afluencia de jóvenes extranjeros, tanto por las empresas y entidades que realizan prácticas europeas (las Becas Leonardo) como por la *Universitá per stranieri* que ofrece cursos de idiomas todo el año. También es una zona con mucha población migrante que trabaja en el sector primario. No es [Grecia](/historias/isla-tinos-grecia/) ni [Turquía](/historias/balat-barrio-judio-ortodoxo-estambul/), pero esa esencia mediterránea flota en todas partes: Desde la forma de ser de la gente, a la cultura e historia de cada piedra de este lugar.
 > **Como destino Erasmus es una ciudad recién abierta a estas posibilidades. No hay grandes alternativas de ocio, y menos aún durante el invierno. Pero la gente, en general es agradable, y siempre habrá alguien dispuesto a tomarse una cerveza contigo y enseñarte algún sitio curioso de su ciudad.**
 
 Solo a 12 km podemos ver Sicilia, llena de puntitos luminosos por la noche, e incluso las veces en que está despejado, **se ven manchas luminosas que es la lava del Etna, que fluye lentamente**. Orientada hacia el oeste, se puede disfrutar de un momento increíble viendo como el sol se esconde entre las nubes y el volcán. Otro sitio desde donde se pueden ver unas vistas magníficas de toda la ciudad es desde un fortín abandonado que hay en Reggio.

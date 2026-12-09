@@ -31,4 +31,4 @@ La técnica utilizada es mixta: collages de diferentes materiales, lápices de c
 
 Edición del video y realización del cuaderno, Rocío Periago
 
-[Aquí puedes ver más Cuadernos de Viaje](/historias/categoria/cuadernos-de-viaje)
+[Aquí puedes ver más Cuadernos de Viaje](/historias/categoria/cuadernos-de-viaje/)

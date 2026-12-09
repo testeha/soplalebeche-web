@@ -23,7 +23,7 @@ const suyo = pais ? trazo(dots.filter((d) => d[2] === pais.code)) : '';
 ---
 
 {pais && pos && (
-  <a href="/mapamundi" class="mapa-mini-block">
+  <a href="/mapamundi/" class="mapa-mini-block">
     <svg class="mapa-mini-svg" viewBox={`0 20 ${mapa.W} ${mapa.H - 40}`} aria-hidden="true">
       <path d={base} class="mapa-mini-dots" />
       <path d={suyo} class="mapa-mini-dots mapa-mini-dots-on" />
