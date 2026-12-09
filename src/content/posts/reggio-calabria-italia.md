@@ -17,9 +17,8 @@ tags:
 - Sicilia
 - Villa San Giovanni
 featuredImage: /images/uploads/2016/07/20100416_portada.webp
-seoTitle: Erasmus en Reggio Calabria, hay vida en el sur de Italia
-seoDescription: Reggio Calabria es una ciudad del sur de Italia. Localizada en la
-  región de Calabria, es conocida por su embutido, por sus playas y por el Aspromonte
+seoTitle: 'Reggio Calabria: qué ver en el sur de Italia, de Scilla al estrecho'
+seoDescription: 'Viví en Reggio Calabria de Erasmus: la ciudad frente a Sicilia, el pueblo pesquero de Scilla, el Aspromonte y la cocina calabresa.'
 excerpt: Millones de personas viajan a Italia cada año, pero ¿quién visita Reggio
   Calabria? ¿por qué ir hasta allí? La región de Calabria es uno de los rincones…
 ---

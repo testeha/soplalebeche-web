@@ -14,9 +14,8 @@ tags:
 - Medio Ambiente
 - Viajar
 featuredImage: /images/uploads/2017/02/20170214_slide.webp
-seoTitle: Marruecos, ¿existe realmente un turismo sostenible? - Rocío Periago
-seoDescription: Marruecos parece que se ha sumado al carro de los destinos turísticos
-  sostenibles, ¿pero es realmente viable un turismo de masas?
+seoTitle: '¿Turismo sostenible en Marruecos? Lo que vi en Marrakech y el Todra'
+seoDescription: 'Marrakech, el desierto y la garganta del Todra: el turismo de masas frente a iniciativas locales como los jóvenes voluntarios de Tizgui.'
 comments:
 - author: Fran
   date: '2017-02-15'

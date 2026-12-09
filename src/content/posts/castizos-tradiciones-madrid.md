@@ -15,9 +15,8 @@ tags:
 - San Isidro
 - tradiciones
 featuredImage: /images/uploads/2016/07/20160701_portada.webp
-seoTitle: Los castizos, guardianes de las tradiciones de Madrid - Rocío Periago
-seoDescription: Soplalebeche, un blog de viajes y buenas historias con nombre de viento
-  del sur
+seoTitle: 'Castizos de Madrid: chulapos y chulapas que guardan las tradiciones'
+seoDescription: 'Chotis, parpusa y clavel: los castizos que visten de chulapo en San Isidro y en cada fiesta popular de Madrid para que las tradiciones no se pierdan.'
 comments:
 - author: Agrupación de Madrileños y Amigos Los Castizos
   date: '2016-08-18'
