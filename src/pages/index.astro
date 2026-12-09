@@ -79,7 +79,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 
     <section class="intro" id="inicio-contenido">
       <h1 class="sr-only">Soplalebeche</h1>
-      <p class="serif">Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: <em>crónicas de 2015 a 2021.</em></p>
+      <p class="serif">Un blog de viajes, periodismo, fotografía, compromiso y responsabilidad social: <span class="oro">crónicas de 2015 a 2021.</span></p>
       <small>Un proyecto con comienzo y fin, escrito por Rocío Periago.</small>
     </section>
 
@@ -135,7 +135,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     .home .captxt{display:grid}
     .home .capi{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1s var(--calm),visibility 0s 1s}
     .home .capi.on{opacity:1;visibility:visible;transition:opacity 1s var(--calm) .3s,visibility 0s}
-    .home .eyb{font:600 12px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+    .home .eyb{font:500 15px/1.2 'Schibsted Grotesk',sans-serif;letter-spacing:0;color:#fff;margin:0 0 14px}
     .home .place{font-style:italic;font-weight:300;font-size:clamp(64px,13vw,184px);line-height:.85;letter-spacing:-.02em;margin:0 0 18px -.04em}
     .home .hero h2{font-weight:400;font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 10px;max-width:22ch;text-wrap:balance}
     .home .meta{font-size:14px;opacity:.85;margin:0 0 22px}
@@ -151,12 +151,12 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     @keyframes bar{to{width:100%}}
     .home .intro{padding-block:clamp(64px,9vw,120px) clamp(40px,6vw,72px)}
     .home .intro p{font-weight:300;font-size:clamp(28px,3.6vw,48px);line-height:1.15;margin:0;max-width:24ch;text-wrap:balance}
-    .home .intro p em{color:var(--blue)}
     .home .intro small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
     .home .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-bottom:28px}
     .home .sec-h h2{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
     .home .sec-h a{font-size:15px}
     body:has(.home) footer{margin-top:0}
+    .home .intro p .oro{color:var(--gold)}
     .home .ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
     .home .ed a{text-decoration:none;display:block}
     .home .ed figure{margin:0;overflow:hidden;border-radius:4px}
