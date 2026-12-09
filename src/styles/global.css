@@ -346,6 +346,7 @@ body{ font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6; o
   html .hover\:bg-mediterraneo-600:hover{ background-color:#2a5f99; }
   html .cookie-banner{ background:#1d4f86; }
   html .bg-mediterraneo-50, html .bg-arena-50{ background-color:#ffffff0d; }
+  html .hover\:bg-mediterraneo-50:hover{ background-color:#ffffff14; }
   html .article-body blockquote{ background:#ffffff0d; }
   html .article-body blockquote::before{ color:var(--sand); }
   html img[src*="cavafy_soplalebeche"]{ filter:invert(1); }
